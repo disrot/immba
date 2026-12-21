@@ -360,7 +360,7 @@ export default function BackgroundPaths({
   return (
     <div
       className={cn(
-        "relative flex min-h-[560px] w-full items-center justify-center overflow-hidden bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100",
+        "relative flex min-h-[560px] w-full items-center justify-center overflow-hidden bg-card text-foreground dark:bg-background dark:text-inverse",
         className
       )}
       ref={rootRef}
@@ -371,7 +371,7 @@ export default function BackgroundPaths({
         className="pointer-events-none absolute inset-0"
         style={{
           maskImage:
-            "linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent), radial-gradient(ellipse 40% 32% at 50% 50%, rgb(0 0 0 / 0.3), #000)",
+            "linear-gradient(to bottom, transparent, var(--foreground) 15%, var(--foreground) 85%, transparent), radial-gradient(ellipse 40% 32% at 50% 50%, color-mix(in srgb, var(--foreground) 30%, transparent), var(--foreground))",
           maskComposite: "intersect",
           WebkitMaskComposite: "source-in",
         }}
@@ -392,7 +392,7 @@ function DefaultContent() {
       <h2 className="font-semibold text-4xl tracking-tight sm:text-5xl">
         Calm by default
       </h2>
-      <p className="max-w-sm text-base text-zinc-500 dark:text-zinc-400">
+      <p className="max-w-sm text-base text-muted-foreground dark:text-muted-foreground">
         A ribbon of lines that keeps flowing in one color, at any size. Move the
         cursor through it and the lines part around you.
       </p>

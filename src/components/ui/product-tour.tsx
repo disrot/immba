@@ -226,7 +226,9 @@ export function Tour({
       }
     : null;
 
-  const overlayInk = isDark ? "rgba(4,4,6,0.62)" : "rgba(17,17,20,0.48)";
+  const overlayInk = isDark
+    ? "color-mix(in srgb, var(--foreground) 62%, transparent)"
+    : "color-mix(in srgb, var(--foreground) 48%, transparent)";
 
   return createPortal(
     <div ref={rootRef} className={`box-border ${isDark ? "dark" : ""} ${className ?? ""}`}>
@@ -253,7 +255,9 @@ export function Tour({
               transition={reduce ? { duration: 0 } : SPRING}
               style={{
                 boxShadow: `0 0 0 9999px ${overlayInk}`,
-                outline: isDark ? "1px solid rgba(255,255,255,0.14)" : "1px solid rgba(255,255,255,0.85)",
+                outline: isDark
+                  ? "1px solid color-mix(in srgb, var(--text-on-dark) 14%, transparent)"
+                  : "1px solid color-mix(in srgb, var(--text-on-dark) 85%, transparent)",
                 outlineOffset: 2,
               }}
             >
@@ -261,8 +265,8 @@ export function Tour({
                 className="absolute inset-0 rounded-xl"
                 style={{
                   boxShadow: isDark
-                    ? "0 0 0 1px rgba(255,255,255,0.22), 0 8px 40px rgba(0,0,0,0.5)"
-                    : "0 0 0 1px rgba(0,0,0,0.06), 0 8px 40px rgba(0,0,0,0.18)",
+                    ? "0 0 0 1px color-mix(in srgb, var(--text-on-dark) 22%, transparent), 0 8px 40px color-mix(in srgb, var(--foreground) 50%, transparent)"
+                    : "0 0 0 1px color-mix(in srgb, var(--foreground) 6%, transparent), 0 8px 40px color-mix(in srgb, var(--foreground) 18%, transparent)",
                 }}
               />
             </motion.div>
@@ -277,7 +281,7 @@ export function Tour({
 
           <motion.div
             ref={cardRef}
-            className="absolute box-border w-[320px] max-w-[calc(100vw-24px)] rounded-2xl border border-[#e6e4dd] bg-white p-4 shadow-2xl shadow-black/20"
+            className="absolute box-border w-[320px] max-w-[calc(100vw-2rem)] rounded-2xl border border-border bg-card p-4 shadow-lg"
             initial={reduce ? false : { opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1, left, top }}
             transition={reduce ? { duration: 0 } : SPRING}
@@ -285,43 +289,43 @@ export function Tour({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
-              <h3 className="text-[14px] font-semibold leading-snug text-[#141a14]">{step.title}</h3>
+              <h3 className="text-[14px] font-semibold leading-snug text-foreground">{step.title}</h3>
               <button
                 type="button"
                 onClick={skip}
                 aria-label={closeLabel}
-                className="-mr-1 -mt-1 rounded-md p-1 text-[#5c665b] transition-colors hover:bg-[#f1efea] hover:text-[#141a14]"
+                className="-mr-1 -mt-1 rounded-md p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 <IconX />
               </button>
             </div>
 
-            <div className="mt-1.5 text-[13px] leading-relaxed text-[#5c665b]">{step.content}</div>
+            <div className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{step.content}</div>
 
             <div className="mt-4 flex items-center justify-between">
               {showProgress ? (
-                <div className="flex items-center gap-1.5" aria-hidden>
+                <div className="flex items-center gap-2" aria-hidden>
                   {steps.map((_, i) => (
                     <span
                       key={i}
                       className={`h-1.5 rounded-full transition-all duration-300 ${
-                        i === index ? "w-4 bg-[#163300]" : "w-1.5 bg-[#e6e4dd]"
+                        i === index ? "w-4 bg-foreground" : "w-1.5 bg-border"
                       }`}
                     />
                   ))}
                 </div>
               ) : (
-                <span className="text-[11px] tabular-nums text-[#5c665b]">
+                <span className="text-[11px] tabular-nums text-muted-foreground">
                   {index + 1} / {count}
                 </span>
               )}
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 {!isFirst && (
                   <button
                     type="button"
                     onClick={back}
-                    className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium text-[#5c665b] transition-colors hover:bg-[#f1efea] hover:text-[#141a14]"
+                    className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-[12.5px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                   >
                     <IconArrow className="rotate-180" />
                     {backLabel}
@@ -331,7 +335,7 @@ export function Tour({
                   type="button"
                   data-tour-primary
                   onClick={next}
-                  className="inline-flex items-center gap-1 rounded-lg bg-[#163300] px-3 py-1.5 text-[12.5px] font-medium text-white transition-colors hover:bg-[#1e4206] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
+                  className="inline-flex items-center gap-1 rounded-lg bg-foreground px-3 py-2 text-[12.5px] font-medium text-inverse transition-colors hover:bg-foreground/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   {isLast ? doneLabel : nextLabel}
                   {!isLast && <IconArrow />}

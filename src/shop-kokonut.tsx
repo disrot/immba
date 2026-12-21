@@ -70,7 +70,7 @@ const mount = (host: Element | null, node: ReactNode) => {
 const ShelfPaths = () => (
   <BackgroundPaths
     angle={-6}
-    className="h-full min-h-0 bg-transparent text-[#163300] dark:bg-transparent dark:text-[#163300]"
+    className="h-full min-h-0 bg-transparent text-foreground dark:bg-transparent dark:text-foreground"
     count={28}
     passthrough
     speed={0.4}
@@ -162,7 +162,7 @@ const ShopSearch = () => {
   return (
     <>
       <CommandButton
-        className="shop-search-trigger w-full max-w-none min-w-0 justify-between border-[#e6e4dd] bg-white font-normal text-[#5c665b] shadow-none hover:bg-[#f8f7f4]"
+        className="shop-search-trigger w-full max-w-none min-w-0 justify-between border-border bg-card font-normal text-muted-foreground shadow-none hover:bg-background"
         onClick={() => setOpen((value) => !value)}
         shortcut="mod+k"
         type="button"
@@ -177,7 +177,7 @@ const ShopSearch = () => {
         ? createPortal(
             <button
               aria-label={zh ? "關閉搜尋" : "Close search"}
-              className="fixed inset-0 z-[70] cursor-default bg-[#141a14]/25"
+              className="fixed inset-0 z-[70] cursor-default bg-foreground/25"
               onClick={() => setOpen(false)}
               type="button"
             />,
@@ -218,7 +218,7 @@ const ShelfEmpty = () => {
   return (
     <EmptyState
       actionLabel={zh ? "清除篩選" : "Clear filters"}
-      className="min-h-[260px] max-w-none border-[#e6e4dd] bg-white shadow-none"
+      className="min-h-[260px] max-w-none border-border bg-card shadow-none"
       description={
         zh
           ? "放寬篩選或清掉搜尋，這一屆的書就會回來。"

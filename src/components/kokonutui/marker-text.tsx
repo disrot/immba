@@ -87,11 +87,11 @@ interface Entry {
 }
 
 const DEFAULT_COLOR: Record<MarkType, string> = {
-  highlight: "#facc15",
-  underline: "#f97316",
-  circle: "#2563eb",
-  box: "#16a34a",
-  strike: "#dc2626",
+  highlight: "var(--accent)",
+  underline: "var(--foreground)",
+  circle: "var(--foreground)",
+  box: "var(--foreground)",
+  strike: "var(--destructive)",
 };
 
 // How fast the pen travels, in px per ms. A hand slows down on long strokes,
@@ -652,7 +652,7 @@ export default function MarkerTextDemo({ className }: { className?: string }) {
   return (
     <div className={cn("w-full max-w-xl px-2 py-6", className)}>
       <MarkerText
-        className="text-zinc-900 dark:text-zinc-100"
+        className="text-foreground dark:text-inverse"
         key={round}
         onDrawn={() => setDone(true)}
         show={round === 0 ? undefined : true}
@@ -660,7 +660,7 @@ export default function MarkerTextDemo({ className }: { className?: string }) {
         <h2 className="text-balance font-semibold text-3xl leading-[1.15] tracking-tight sm:text-[2.6rem]">
           Notes that keep up with <Mark>how fast you think</Mark>.
         </h2>
-        <p className="mt-6 text-[17px] text-zinc-600 leading-8 dark:text-zinc-400">
+        <p className="mt-6 text-[17px] text-muted-foreground leading-8 dark:text-muted-foreground">
           Every edit syncs{" "}
           <Mark type="underline">the moment you stop typing</Mark>, search opens
           in <Mark type="circle">under a second</Mark>, and your notes live in a{" "}
@@ -670,7 +670,7 @@ export default function MarkerTextDemo({ className }: { className?: string }) {
       </MarkerText>
       <button
         className={cn(
-          "mt-8 inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-medium text-[13px] text-zinc-500 transition-[color,opacity] duration-200 hover:text-zinc-900 dark:hover:text-zinc-100",
+          "mt-8 inline-flex items-center gap-2 rounded-md px-2 py-1 font-medium text-[13px] text-muted-foreground transition-[color,opacity] duration-200 hover:text-foreground dark:hover:text-inverse",
           done ? "opacity-100" : "pointer-events-none opacity-0"
         )}
         disabled={!done}

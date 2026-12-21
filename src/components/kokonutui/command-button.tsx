@@ -166,12 +166,12 @@ function Keycap({ label, pressed }: { label: string; pressed: boolean }) {
   return (
     <kbd
       className={cn(
-        "inline-flex h-6 min-w-6 items-center justify-center rounded-md px-1.5 font-medium font-sans text-[11px] leading-none",
-        "border border-zinc-200 bg-white text-zinc-600",
-        "dark:border-white/10 dark:bg-zinc-800 dark:text-zinc-300",
+        "inline-flex h-6 min-w-6 items-center justify-center rounded-md px-2 font-medium font-sans text-[11px] leading-none",
+        "border border-border bg-card text-muted-foreground",
+        " dark:bg-foreground dark:text-muted-foreground",
         // The cap stands 2px above its base. Pressing sinks it onto the base:
         // a translate and a shorter shadow, never a scale.
-        "shadow-[0_2px_0_0_var(--color-zinc-200)] dark:shadow-[0_2px_0_0_var(--color-zinc-950)]",
+        "shadow-[0_2px_0_0_var(--border)]",
         "transition-[translate,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
         "group-active/command:translate-y-0.5 group-active/command:shadow-none group-active/command:duration-75",
         pressed && "translate-y-0.5 shadow-none duration-75"
@@ -273,13 +273,13 @@ export default function CommandButton({
     <button
       aria-keyshortcuts={keyshortcuts}
       className={cn(
-        "group/command inline-flex h-10 cursor-pointer items-center gap-3 rounded-xl py-1 pr-2 pl-3.5 font-medium text-sm",
-        "border border-zinc-200 bg-white text-zinc-700",
-        "dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-200",
+        "group/command inline-flex h-10 cursor-pointer items-center gap-3 rounded-xl py-1 pr-2 pl-4 font-medium text-sm",
+        "border border-border bg-card text-foreground",
+        " dark:bg-foreground dark:text-muted-foreground",
         "transition-[background-color,border-color] duration-150 ease-out",
-        "hover:border-zinc-300 hover:bg-zinc-50 dark:hover:border-white/15 dark:hover:bg-zinc-800/70",
-        "active:bg-zinc-100 dark:active:bg-zinc-800",
-        "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-400/50 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950",
+        "hover:border-border hover:bg-muted dark:hover:bg-foreground/70",
+        "active:bg-muted dark:active:bg-foreground",
+        "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-background",
         "disabled:pointer-events-none disabled:opacity-50",
         className
       )}
@@ -291,7 +291,7 @@ export default function CommandButton({
       <span
         aria-hidden="true"
         className={cn(
-          "flex items-center gap-1 pb-0.5 transition-opacity duration-150 ease-out",
+          "flex items-center gap-1 pb-1 transition-opacity duration-150 ease-out",
           !platformKnown && "opacity-0"
         )}
       >

@@ -9,7 +9,7 @@ a.apply-hover.btn {
   box-shadow: var(--shadow-subtle);
   overflow: hidden;
   text-decoration: none;
-  padding: 0 2.4rem;
+  padding: 0 2.5rem;
   transition: background 0.3s ease;
 }
 
@@ -35,7 +35,7 @@ a.apply-hover .apply-hover-reveal {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-left: 1.7rem;
+  padding-left: 1.75rem;
   padding-right: 2.5rem;
   color: var(--ctrl-primary-bg);
   opacity: 0;
@@ -51,12 +51,9 @@ a.apply-hover .apply-hover-reveal span {
 }
 
 a.apply-hover svg {
-  position: absolute;
-  top: 50%;
-  right: 0.7rem;
-  width: 1.05rem;
-  height: 1.05rem;
-  transform: translateY(-50%);
+  width: 1rem;
+  height: 1rem;
+  margin-left: 0.5rem;
 }
 
 a.apply-hover[href^="http://"]::after,

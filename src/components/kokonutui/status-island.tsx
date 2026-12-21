@@ -94,7 +94,7 @@ function TaskIcon({ task }: { task: IslandTask }) {
     return (
       <svg
         aria-hidden="true"
-        className="size-4 shrink-0 text-emerald-400"
+        className="size-4 shrink-0 text-primary"
         fill="none"
         viewBox="0 0 16 16"
       >
@@ -116,7 +116,7 @@ function TaskIcon({ task }: { task: IslandTask }) {
     return (
       <svg
         aria-hidden="true"
-        className="size-4 shrink-0 text-red-400"
+        className="size-4 shrink-0 text-inverse"
         fill="none"
         viewBox="0 0 16 16"
       >
@@ -172,7 +172,7 @@ function TaskTrailing({ task }: { task: IslandTask }) {
     const { label, onClick } = task.action;
     return (
       <button
-        className="-my-1 shrink-0 rounded-full bg-white/12 px-2.5 py-1 font-medium text-white text-xs transition-colors duration-150 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white/60"
+        className="-my-1 shrink-0 rounded-full bg-card/12 px-3 py-1 font-medium text-inverse text-xs transition-colors duration-150 hover:bg-card/20 focus-visible:outline-2 focus-visible:outline-inverse/60"
         onClick={(event) => {
           event.stopPropagation();
           onClick();
@@ -186,7 +186,7 @@ function TaskTrailing({ task }: { task: IslandTask }) {
   if (task.status === "running" && typeof task.progress === "number") {
     const percent = Math.round(Math.min(1, Math.max(0, task.progress)) * 100);
     return (
-      <span className="flex shrink-0 items-center text-white/55 text-xs">
+      <span className="flex shrink-0 items-center text-inverse/55 text-xs">
         <RollingNumber value={percent} />%
       </span>
     );
@@ -196,12 +196,12 @@ function TaskTrailing({ task }: { task: IslandTask }) {
 
 function TaskRow({ task }: { task: IslandTask }) {
   return (
-    <div className="flex min-w-0 items-center gap-2.5">
+    <div className="flex min-w-0 items-center gap-3">
       <TaskIcon task={task} />
       <span className="min-w-0 flex-1 truncate text-[13px] leading-4">
         {task.label}
         {task.detail ? (
-          <span className="text-white/50"> · {task.detail}</span>
+          <span className="text-inverse/50"> · {task.detail}</span>
         ) : null}
       </span>
       <TaskTrailing task={task} />
@@ -377,7 +377,7 @@ export function StatusIsland({
                     scale: 1 - (i + 1) * 0.06,
                   }}
                   aria-hidden="true"
-                  className="absolute inset-0 rounded-[20px] bg-zinc-800 ring-1 ring-white/5 dark:bg-zinc-800"
+                  className="absolute inset-0 rounded-[20px] bg-foreground ring-1 ring-inverse/10"
                   initial={false}
                   // biome-ignore lint/suspicious/noArrayIndexKey: layers are positional
                   key={i}
@@ -386,7 +386,7 @@ export function StatusIsland({
                 />
               ))}
               <motion.div
-                className="relative overflow-hidden bg-zinc-950 text-white shadow-black/20 shadow-lg ring-1 ring-black/5 dark:bg-zinc-900 dark:ring-white/10"
+                className="relative overflow-hidden bg-foreground text-inverse shadow-lg ring-1 ring-foreground/10"
                 layout
                 onBlur={handleBlur}
                 onFocus={handleFocus}
@@ -401,7 +401,7 @@ export function StatusIsland({
                   <motion.ul
                     animate={{ opacity: 1, filter: "blur(0px)" }}
                     aria-label="Tasks"
-                    className="flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-3.5 px-4 py-3.5 outline-none"
+                    className="flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-4 px-4 py-4 outline-none"
                     initial={{ opacity: 0, filter: "blur(4px)" }}
                     key="list"
                     layout="position"
@@ -434,12 +434,12 @@ export function StatusIsland({
                         layout="position"
                         transition={SWAP}
                       >
-                        <div className="flex min-w-48 items-center gap-2.5">
+                        <div className="flex min-w-48 items-center gap-3">
                           <TaskIcon task={current} />
                           <span className="min-w-0 flex-1 truncate text-[13px] leading-4">
                             {current.label}
                             {current.detail ? (
-                              <span className="text-white/50">
+                              <span className="text-inverse/50">
                                 {" "}
                                 · {current.detail}
                               </span>
@@ -469,7 +469,7 @@ export function StatusIsland({
 function TaskTrailingInert({ task }: { task: IslandTask }) {
   if (task.action) {
     return (
-      <span className="-my-1 inline-block rounded-full bg-white/12 px-2.5 py-1 font-medium text-xs">
+      <span className="-my-1 inline-block rounded-full bg-card/12 px-3 py-1 font-medium text-xs">
         {task.action.label}
       </span>
     );
@@ -663,7 +663,7 @@ export default function StatusIslandDemo({
       <div className="flex flex-wrap justify-center gap-2 px-4">
         {DEMO_ACTIONS.map((action) => (
           <button
-            className="h-8 rounded-full border border-zinc-200 bg-white px-3.5 font-medium text-[13px] text-zinc-700 transition-colors duration-150 hover:bg-zinc-50 hover:text-zinc-950 active:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:active:bg-zinc-800 dark:hover:bg-zinc-900 dark:hover:text-white"
+            className="h-8 rounded-full border border-border bg-card px-4 font-medium text-[13px] text-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground active:bg-muted dark:border-border dark:bg-background dark:text-muted-foreground dark:active:bg-foreground dark:hover:bg-foreground dark:hover:text-inverse"
             key={action.kind}
             onClick={() => start(action.kind)}
             type="button"
@@ -673,7 +673,7 @@ export default function StatusIslandDemo({
         ))}
       </div>
       {tasks.length === 0 ? (
-        <p className="text-sm text-zinc-400 dark:text-zinc-500">
+        <p className="text-sm text-muted-foreground dark:text-muted-foreground">
           Start a task, then hover the island
         </p>
       ) : null}

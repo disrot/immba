@@ -312,7 +312,7 @@ const FileThumb = ({ item }: { item: QueueItem }) => {
     return (
       <span
         aria-hidden="true"
-        className="size-9 shrink-0 rounded-md bg-center bg-cover bg-zinc-100 ring-1 ring-black/5 ring-inset dark:bg-zinc-800 dark:ring-white/10"
+        className="size-9 shrink-0 rounded-md bg-center bg-cover bg-muted ring-1 ring-foreground/5 ring-inset dark:bg-foreground"
         style={{ backgroundImage: `url("${item.previewUrl}")` }}
       />
     );
@@ -320,7 +320,7 @@ const FileThumb = ({ item }: { item: QueueItem }) => {
   return (
     <span
       aria-hidden="true"
-      className="flex size-9 shrink-0 items-center justify-center rounded-md border border-zinc-200 bg-zinc-50 font-medium font-mono text-[9px] text-zinc-500 tracking-wide dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
+      className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-muted font-medium font-mono text-[9px] text-muted-foreground tracking-wide dark:border-border dark:bg-foreground dark:text-muted-foreground"
     >
       {extensionOf(item.file.name)}
     </span>
@@ -330,7 +330,7 @@ const FileThumb = ({ item }: { item: QueueItem }) => {
 const DoneCheck = ({ reduceMotion }: { reduceMotion: boolean | null }) => (
   <svg
     aria-hidden="true"
-    className="size-4 text-emerald-600 dark:text-emerald-400"
+    className="size-4 text-success dark:text-success"
     fill="none"
     viewBox="0 0 16 16"
   >
@@ -364,7 +364,7 @@ const statusLine = (item: QueueItem): string => {
 };
 
 const iconButton =
-  "flex size-7 shrink-0 items-center justify-center rounded-md text-zinc-400 outline-none transition-colors duration-150 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-900/20 active:bg-zinc-200 dark:text-zinc-500 dark:active:bg-zinc-700 dark:focus-visible:ring-white/25 dark:hover:bg-zinc-800 dark:hover:text-zinc-100";
+  "flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-150 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/20 active:bg-muted dark:text-muted-foreground dark:active:bg-foreground dark:hover:bg-foreground dark:hover:text-inverse";
 
 const QueueRow = ({
   item,
@@ -405,27 +405,27 @@ const QueueRow = ({
         },
       }}
     >
-      <div className="group/row relative flex items-center gap-3 px-1 py-2.5">
+      <div className="group/row relative flex items-center gap-3 px-1 py-3">
         <FileThumb item={item} />
 
         <div className="min-w-0 flex-1">
-          <p className="truncate font-medium text-[13px] text-zinc-900 leading-5 dark:text-zinc-100">
+          <p className="truncate font-medium text-[13px] text-foreground leading-5 dark:text-inverse">
             {name}
           </p>
           <p
             className={cn(
               "truncate text-xs tabular-nums leading-4",
               failed
-                ? "text-red-600 dark:text-red-400"
-                : "text-zinc-500 dark:text-zinc-400"
+                ? "text-destructive dark:text-destructive"
+                : "text-muted-foreground dark:text-muted-foreground"
             )}
           >
-            <span className="text-zinc-500 dark:text-zinc-400">
+            <span className="text-muted-foreground dark:text-muted-foreground">
               {formatBytes(item.file.size)}
             </span>
             <span
               aria-hidden="true"
-              className="px-1 text-zinc-300 dark:text-zinc-600"
+              className="px-1 text-muted-foreground dark:text-muted-foreground"
             >
               ·
             </span>
@@ -461,7 +461,7 @@ const QueueRow = ({
         </div>
 
         {/* The row's hairline divider doubles as its progress bar. */}
-        <div className="absolute inset-x-1 bottom-0 h-px bg-zinc-100 dark:bg-zinc-800/80">
+        <div className="absolute inset-x-1 bottom-0 h-px bg-muted dark:bg-foreground/80">
           <div
             aria-label={`Uploading ${name}`}
             aria-valuemax={100}
@@ -472,9 +472,9 @@ const QueueRow = ({
               // A retry starts from zero at once instead of rewinding.
               item.progress === 0 && "transition-none",
               item.status === "done" &&
-                "bg-emerald-500 opacity-0 delay-300 duration-300 ease-out dark:bg-emerald-400",
-              failed && "bg-red-500 dark:bg-red-400",
-              inFlight && "bg-zinc-900 dark:bg-zinc-100"
+                "bg-success opacity-0 delay-300 duration-300 ease-out dark:bg-success",
+              failed && "bg-destructive dark:bg-destructive",
+              inFlight && "bg-foreground dark:bg-muted"
             )}
             role="progressbar"
             style={{ transform: `scaleX(${item.progress / 100})` }}
@@ -861,7 +861,7 @@ export default function FileUpload({
   return (
     <div
       className={cn(
-        "mx-auto w-full max-w-sm rounded-xl border border-zinc-200 bg-white p-2 shadow-xs dark:border-zinc-800 dark:bg-zinc-950",
+        "mx-auto w-full max-w-sm rounded-xl border border-border bg-card p-2 shadow-xs dark:border-border dark:bg-background",
         className
       )}
     >
@@ -870,14 +870,14 @@ export default function FileUpload({
         aria-disabled={isFull || undefined}
         className={cn(
           "group/zone flex w-full flex-col items-center gap-3 rounded-lg border border-dashed px-4 py-6 text-center outline-none transition-colors duration-150 ease-out",
-          "focus-visible:border-zinc-400 focus-visible:ring-2 focus-visible:ring-zinc-900/10 dark:focus-visible:border-zinc-500 dark:focus-visible:ring-white/15",
+          "focus-visible:border-border focus-visible:ring-2 focus-visible:ring-ring/10 dark:focus-visible:border-border",
           isFull
-            ? "cursor-not-allowed border-zinc-200 bg-zinc-50/50 dark:border-zinc-800 dark:bg-zinc-900/30"
-            : "cursor-pointer border-zinc-300 bg-zinc-50/60 hover:border-zinc-400 hover:bg-zinc-50 active:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900/40 dark:active:bg-zinc-900 dark:hover:border-zinc-600 dark:hover:bg-zinc-900/70",
+            ? "cursor-not-allowed border-border bg-muted/50 dark:border-border dark:bg-foreground/30"
+            : "cursor-pointer border-border bg-muted/60 hover:border-border hover:bg-muted active:bg-muted dark:border-border dark:bg-foreground/40 dark:active:bg-foreground dark:hover:border-border dark:hover:bg-foreground/70",
           armed &&
-            "border-zinc-500 bg-zinc-50 dark:border-zinc-500 dark:bg-zinc-900/70",
+            "border-border bg-muted dark:border-border dark:bg-foreground/70",
           over &&
-            "border-zinc-900 border-solid bg-zinc-100 dark:border-zinc-200 dark:bg-zinc-900"
+            "border-foreground border-solid bg-muted dark:border-border dark:bg-foreground"
         )}
         onClick={openPicker}
         onDragEnter={handleZoneDrag}
@@ -891,10 +891,10 @@ export default function FileUpload({
         <span
           aria-hidden="true"
           className={cn(
-            "flex size-9 items-center justify-center rounded-lg border bg-white shadow-xs transition-colors duration-150 dark:bg-zinc-950",
+            "flex size-9 items-center justify-center rounded-lg border bg-card shadow-xs transition-colors duration-150 dark:bg-background",
             armed || over
-              ? "border-zinc-300 text-zinc-900 dark:border-zinc-600 dark:text-zinc-100"
-              : "border-zinc-200 text-zinc-500 dark:border-zinc-800 dark:text-zinc-400"
+              ? "border-border text-foreground dark:border-border dark:text-inverse"
+              : "border-border text-muted-foreground dark:border-border dark:text-muted-foreground"
           )}
         >
           <Upload
@@ -909,19 +909,19 @@ export default function FileUpload({
             className={cn(
               "font-medium text-sm transition-colors duration-150",
               isFull
-                ? "text-zinc-500 dark:text-zinc-400"
-                : "text-zinc-900 dark:text-zinc-100"
+                ? "text-muted-foreground dark:text-muted-foreground"
+                : "text-foreground dark:text-inverse"
             )}
           >
             {title}
             {showBrowse && (
-              <span className="underline decoration-zinc-300 underline-offset-[3px] transition-colors duration-150 group-hover/zone:decoration-zinc-900 dark:decoration-zinc-600 dark:group-hover/zone:decoration-zinc-100">
+              <span className="underline decoration-border underline-offset-[3px] transition-colors duration-150 group-hover/zone:decoration-foreground dark:decoration-border dark:group-hover/zone:decoration-border">
                 browse
               </span>
             )}
           </span>
           <span
-            className="text-xs text-zinc-500 tabular-nums dark:text-zinc-400"
+            className="text-xs text-muted-foreground tabular-nums dark:text-muted-foreground"
             id={hintId}
           >
             {hint}
@@ -941,7 +941,7 @@ export default function FileUpload({
 
       {notice && (
         <p
-          className="mt-2 px-1 text-red-600 text-xs dark:text-red-400"
+          className="mt-2 px-1 text-destructive text-xs dark:text-destructive"
           role="alert"
         >
           {notice}
@@ -974,22 +974,22 @@ export default function FileUpload({
               ease: EASE_OUT,
             }}
           >
-            <div className="flex items-center justify-between px-2 pt-2 pb-0.5">
+            <div className="flex items-center justify-between px-2 pt-2 pb-1">
               <output
                 aria-live="polite"
-                className="text-xs text-zinc-500 tabular-nums dark:text-zinc-400"
+                className="text-xs text-muted-foreground tabular-nums dark:text-muted-foreground"
               >
-                <span className="text-zinc-900 dark:text-zinc-100">{done}</span>{" "}
+                <span className="text-foreground dark:text-inverse">{done}</span>{" "}
                 of {items.length} uploaded
                 {failed > 0 && (
-                  <span className="text-red-600 dark:text-red-400">
+                  <span className="text-destructive dark:text-destructive">
                     {" "}
                     · {failed} failed
                   </span>
                 )}
               </output>
               <button
-                className="-mr-1 rounded-md px-1.5 py-1 text-xs text-zinc-500 outline-none transition-colors duration-150 hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-900/20 active:text-zinc-600 dark:text-zinc-400 dark:active:text-zinc-300 dark:focus-visible:ring-white/25 dark:hover:text-zinc-100"
+                className="-mr-1 rounded-md px-2 py-1 text-xs text-muted-foreground outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/20 active:text-muted-foreground dark:text-muted-foreground dark:active:text-muted-foreground dark:hover:text-inverse"
                 onClick={clearAll}
                 type="button"
               >

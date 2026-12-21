@@ -1,4 +1,9 @@
-const LAND = "#d5e5c9";
+const token = (name, fallback) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+
+const LAND = token("--map-land", "#d5e5c9");
+const WATER = token("--map-water", "#e6eee1");
+const STROKE = token("--surface", "#f4f7f1");
 
 const mix = (count, max) => {
   if (!count) return LAND;
@@ -18,18 +23,18 @@ const xy = (lon, lat) => {
 const ring = (pts) => pts.map((pt, index) => `${index ? "L" : "M"}${xy(pt[0], pt[1])}`).join("") + "Z";
 
 const land = (pts) =>
-  `<path fill="${LAND}" stroke="#f4f7f1" stroke-width="0.6" d="${Array.isArray(pts[0][0]) ? pts.map(ring).join("") : ring(pts)}"></path>`;
+  `<path fill="${LAND}" stroke="${STROKE}" stroke-width="0.6" d="${Array.isArray(pts[0][0]) ? pts.map(ring).join("") : ring(pts)}"></path>`;
 
 const country = (name, pts, counts, max) => {
   const d = Array.isArray(pts[0][0]) ? pts.map(ring).join("") : ring(pts);
-  return `<path data-country="${name}" d="${d}" fill="${mix(counts[name] || 0, max)}" stroke="#f4f7f1" stroke-width="0.7"><title>${name}${counts[name] ? ` · ${counts[name]}` : ""}</title></path>`;
+  return `<path data-country="${name}" d="${d}" fill="${mix(counts[name] || 0, max)}" stroke="${STROKE}" stroke-width="0.7"><title>${name}${counts[name] ? ` · ${counts[name]}` : ""}</title></path>`;
 };
 
 export const worldMapSvg = (items) => {
   const counts = Object.fromEntries(items.map((item) => [item.name, item.count]));
   const max = Math.max(1, ...items.map((item) => item.count));
   return `<svg viewBox="0 0 1000 500" role="img" class="office-world">
-    <rect width="1000" height="500" fill="#e6eee1"></rect>
+    <rect width="1000" height="500" fill="${WATER}"></rect>
     ${land([
       [-17, 35], [-9, 32], [-16, 20], [-17, 12], [-12, 5], [6, 4], [8, 4], [14, -12], [12, -18], [19, -35], [32, -30], [40, -14], [51, 12], [43, 11], [32, 22], [32, 31], [10, 37], [-6, 36], [-17, 35],
     ])}

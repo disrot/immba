@@ -9,7 +9,7 @@ import { initShopChrome } from "./shop-chrome.js?v=tour1";
 import { initShopKokonut } from "../src/shop-kokonut.tsx?v=tour1";
 import { initMarketAccount } from "./market-account.js?v=bump1";
 import { initAnalytics } from "./analytics.js";
-import { initAdminDash } from "./admin-dash.js?v=bento1";
+import { initAdminDash } from "./admin-dash.js?v=tokens1";
 import { initPageHero } from "./page-hero.js?v=audit1";
 import { initSelectDrops, refreshSelectDrop } from "./ui-drop.js?v=drop3";
 import "../src/apply-hover.tsx";

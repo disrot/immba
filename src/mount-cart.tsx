@@ -38,7 +38,7 @@ export const mountCart = (
       image: line.image,
       max: line.max,
       icon: BookOpen,
-      tint: "bg-zinc-100 text-zinc-700",
+      tint: "bg-muted text-foreground",
     }));
     root.render(<CartButton className="max-w-none" items={items} {...rest} showCheckout={false} />);
   };

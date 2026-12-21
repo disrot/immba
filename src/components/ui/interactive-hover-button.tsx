@@ -17,7 +17,7 @@ export function InteractiveHoverButton({
   ...props
 }: InteractiveHoverButtonProps) {
   const classes = cn(
-    "group apply-hover relative w-auto cursor-pointer overflow-hidden rounded-full border-0 bg-[#9fe870] px-6 text-center font-semibold text-[#163300]",
+    "group apply-hover relative w-auto cursor-pointer overflow-hidden rounded-full border-0 bg-primary px-6 text-center font-semibold text-foreground",
     className
   )
   const inner = (

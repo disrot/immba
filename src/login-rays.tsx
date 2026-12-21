@@ -8,7 +8,7 @@ if (host && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   createRoot(host).render(
     <LightRays
       blur={18}
-      color="#7bc94a"
+      color="var(--accent)"
       count={6}
       length="88vh"
       speed={16}

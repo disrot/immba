@@ -183,7 +183,7 @@ function Tile({
     <span
       aria-hidden="true"
       className={cn(
-        "relative inline-block h-[1.15em] w-[0.72em] rounded-[0.12em] bg-zinc-900 text-zinc-50 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)] [perspective:5em]",
+        "relative inline-block h-[1.15em] w-[0.72em] rounded-[0.12em] bg-foreground text-inverse shadow-sm [perspective:5em]",
         className
       )}
     >
@@ -191,7 +191,7 @@ function Tile({
       <Half char={front} half="top" />
       <Half char={back} half="bottom" />
       <span
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 rounded-b-[0.12em] bg-black/50 opacity-0"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 rounded-b-[0.12em] bg-foreground/50 opacity-0"
         ref={shadeRef}
       />
       {flip && (
@@ -213,7 +213,7 @@ function Tile({
         </>
       )}
       {/* The hinge. */}
-      <span className="pointer-events-none absolute inset-x-0 top-1/2 h-[0.04em] -translate-y-1/2 bg-black/70" />
+      <span className="pointer-events-none absolute inset-x-0 top-1/2 h-[0.04em] -translate-y-1/2 bg-foreground/70" />
     </span>
   );
 }
