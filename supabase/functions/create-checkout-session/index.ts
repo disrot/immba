@@ -1,4 +1,4 @@
-import { cors, json, adminClient } from "../_shared/auth.ts";
+import { cors, json, adminClient, userClient } from "../_shared/auth.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -9,8 +9,9 @@ Deno.serve(async (req) => {
     const supabase = await adminClient();
     const { data: userData, error: userError } = await supabase.auth.getUser(auth.replace("Bearer ", ""));
     if (userError || !userData.user) return json({ error: "Sign in required" }, 401);
-    const { data: prepared, error } = await supabase.rpc("checkout_prepare");
-    if (error) return json({ error: error.message }, 400);
+    const asUser = await userClient(auth);
+    const { data: prepared, error } = await asUser.rpc("checkout_prepare");
+    if (error) return json({ error: "Checkout could not start" }, 400);
     const body = new URLSearchParams();
     body.set("mode", "payment");
     body.set("success_url", `${new URL(req.url).origin}/checkout-result.html?status=success`);
@@ -31,9 +32,9 @@ Deno.serve(async (req) => {
       body,
     });
     const session = await stripe.json();
-    if (!stripe.ok) return json({ error: session.error?.message || "Stripe refused the session" }, 502);
+    if (!stripe.ok) return json({ error: "Stripe refused the session" }, 502);
     return json({ url: session.url });
-  } catch (error) {
-    return json({ error: error instanceof Error ? error.message : "Checkout failed" }, 500);
+  } catch {
+    return json({ error: "Checkout failed" }, 500);
   }
 });

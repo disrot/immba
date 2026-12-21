@@ -138,7 +138,7 @@ if (!root) {
         render();
         setStatus("Local faculty is now in the connected table (or this browser if cloud is off).");
       } catch (error) {
-        setStatus(error.message || "Seed failed. Check schema.sql, RLS, and the anon key.");
+        setStatus("Seed failed.");
       }
     });
 
@@ -161,7 +161,7 @@ if (!root) {
           if (field("id").value === id) fill(null);
           setStatus("Deleted in Supabase. The public Faculty page will drop this person on refresh.");
         } catch (error) {
-          setStatus(error.message || "Delete failed.");
+          setStatus("Delete failed.");
         }
         return;
       }
@@ -184,7 +184,7 @@ if (!root) {
         } catch (error) {
           rows = await listFacultyRows();
           render();
-          setStatus(error.message || "Reorder failed.");
+          setStatus("Reorder failed.");
         } finally {
           busy = false;
         }
@@ -207,7 +207,7 @@ if (!root) {
         field("photo").value = "";
         setStatus("Saved in Supabase. The public Faculty page reads this same table.");
       } catch (error) {
-        setStatus(error.message || "Save failed.");
+        setStatus("Save failed.");
       }
     });
 

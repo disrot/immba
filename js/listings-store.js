@@ -42,9 +42,9 @@ export const listCloudListings = async () => {
   try {
     let rows;
     try {
-      rows = await rest("listings?removed=eq.false&select=*&order=created_at.desc");
+      rows = await rest("listings?removed=eq.false&select=*&order=created_at.desc&limit=200");
     } catch {
-      rows = await rest("listings?select=*&order=created_at.desc");
+      rows = await rest("listings?select=*&order=created_at.desc&limit=200");
     }
     const items = Array.isArray(rows) ? rows.filter((row) => !row.removed).map(toItem) : [];
     let faces = {};

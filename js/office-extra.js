@@ -146,7 +146,7 @@ const paintOrders = async () => {
           "尚無訂單。Stripe 正式上線前，結帳會保持關閉。"
         ));
   } catch (error) {
-    if (status) status.textContent = error.message || t("Orders are not available.", "目前無法載入訂單。");
+    if (status) status.textContent = t("Orders are not available.", "目前無法載入訂單。");
     list.innerHTML = "";
   }
 };
@@ -190,7 +190,7 @@ const paintWorkflows = async () => {
           .join("")
       : emptyRow(5, t("No submitted applications.", "尚無已送出的申請。"));
   } catch (error) {
-    if (status) status.textContent = error.message || t("Workflows are not available.", "目前無法載入申請。");
+    if (status) status.textContent = t("Workflows are not available.", "目前無法載入申請。");
     list.innerHTML = "";
   }
 };
@@ -213,7 +213,7 @@ document.querySelector("[data-workflows-list]")?.addEventListener("click", async
     }
     await paintWorkflows();
   } catch (error) {
-    if (status) status.textContent = error.message || t("Could not update this application.", "無法更新這件申請。");
+    if (status) status.textContent = t("Could not update this application.", "無法更新這件申請。");
     button.disabled = false;
   }
 });

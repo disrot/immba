@@ -1,23 +1,20 @@
-import { json, adminClient } from "../_shared/auth.ts";
+import { json, adminClient, requireCron } from "../_shared/auth.ts";
 
-Deno.serve(async () => {
+Deno.serve(async (req) => {
+  const denied = requireCron(req);
+  if (denied) return denied;
   const key = Deno.env.get("RESEND_API_KEY") || "";
   const from = Deno.env.get("RESEND_FROM") || "imMBA <imMBA@mail.fju.edu.tw>";
   const supabase = await adminClient();
-  const { data: rows, error } = await supabase
-    .from("email_outbox")
-    .select("id,to_email,template,payload,attempts")
-    .eq("status", "pending")
-    .lt("attempts", 5)
-    .limit(20);
-  if (error) return json({ error: error.message }, 500);
+  const { data: rows, error } = await supabase.rpc("claim_email_outbox", { p_limit: 20 });
+  if (error) return json({ error: "Outbox could not be read" }, 500);
   let sent = 0;
   for (const row of rows || []) {
     if (!key) {
-      await supabase.from("email_outbox").update({ attempts: row.attempts + 1, last_error: "Resend is not configured" }).eq("id", row.id);
+      await supabase.from("email_outbox").update({ status: "pending", attempts: row.attempts + 1, last_error: "Mail is not configured" }).eq("id", row.id);
       continue;
     }
-    const subjects = {
+    const subjects: Record<string, string> = {
       order_placed: "imMBA order confirmation",
       payment_received: "imMBA payment received",
       ready_for_handoff: "imMBA ready for hand-off",
@@ -40,7 +37,7 @@ Deno.serve(async () => {
       sent += 1;
       await supabase.from("email_outbox").update({ status: "sent", sent_at: new Date().toISOString() }).eq("id", row.id);
     } else {
-      await supabase.from("email_outbox").update({ status: "failed", attempts: row.attempts + 1, last_error: await response.text() }).eq("id", row.id);
+      await supabase.from("email_outbox").update({ status: "failed", attempts: row.attempts + 1, last_error: "Mail provider refused the message" }).eq("id", row.id);
     }
   }
   return json({ sent, pending: (rows || []).length });

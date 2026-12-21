@@ -29,7 +29,7 @@ export const listEntityVersions = async (entityType, entityId) => {
     /* fall through to table read */
   }
   const rows = await rest(
-    `entity_version_snapshots?entity_type=eq.${encodeURIComponent(entityType)}&entity_id=eq.${encodeURIComponent(entityId)}&select=*&order=version_number.desc`
+    `entity_version_snapshots?entity_type=eq.${encodeURIComponent(entityType)}&entity_id=eq.${encodeURIComponent(entityId)}&select=*&order=version_number.desc&limit=80`
   );
   return Array.isArray(rows) ? rows : [];
 };

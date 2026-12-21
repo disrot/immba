@@ -1,8 +1,10 @@
-import { json, adminClient } from "../_shared/auth.ts";
+import { json, adminClient, requireCron } from "../_shared/auth.ts";
 
-Deno.serve(async () => {
+Deno.serve(async (req) => {
+  const denied = requireCron(req);
+  if (denied) return denied;
   const supabase = await adminClient();
   const { data, error } = await supabase.rpc("expire_reservations");
-  if (error) return json({ error: error.message }, 500);
+  if (error) return json({ error: "Reservations could not be released" }, 500);
   return json({ released: data });
 });

@@ -156,7 +156,7 @@ if (!root) {
         .join("");
       setStatus(zh() ? `顯示 ${rows.length} 筆（依角色過濾）。` : `Showing ${rows.length} rows in your role scope.`);
     } catch (error) {
-      setStatus(error.message || "Could not load audit logs. Run schema-audit.sql.");
+      setStatus("Could not load audit logs.");
     }
   };
 
@@ -176,7 +176,7 @@ if (!root) {
             : `Chain broken on ${result.broken} rows. First ${result.first_break}`
       );
     } catch (error) {
-      setStatus(error.message || "Verify failed.");
+      setStatus("Verify failed.");
     }
   });
 
@@ -198,7 +198,7 @@ if (!root) {
             : "No snapshots for this record."
       );
     } catch (error) {
-      setStatus(error.message || "Could not load snapshots.");
+      setStatus("Could not load snapshots.");
     }
   });
 
@@ -211,7 +211,7 @@ if (!root) {
       setStatus(zh() ? "已還原，並寫入 ROLLBACK_SINGLE。" : "Restored. ROLLBACK_SINGLE was logged.");
       await paint();
     } catch (error) {
-      setStatus(error.message || "Restore failed.");
+      setStatus("Restore failed.");
     }
   });
 
@@ -221,7 +221,7 @@ if (!root) {
       paintPreview(preview);
       setStatus(zh() ? `預覽完成：${preview.count || 0} 筆。` : `Preview ready: ${preview.count || 0} entities.`);
     } catch (error) {
-      setStatus(error.message || "Preview failed.");
+      setStatus("Preview failed.");
     }
   });
 
@@ -237,7 +237,7 @@ if (!root) {
       setStatus(zh() ? `已還原 ${result.restored} 筆。` : `Rolled back ${result.restored} entities.`);
       await paint();
     } catch (error) {
-      setStatus(error.message || "Rollback failed.");
+      setStatus("Rollback failed.");
     }
   });
 

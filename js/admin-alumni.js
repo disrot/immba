@@ -176,7 +176,7 @@ if (!root) {
       await reload();
       setStatus(zh() ? "校友資料已從雲端載入。" : "Alumni loaded from the shared database.");
     } catch (error) {
-      setStatus(error.message || "Could not load alumni. Run schema-alumni.sql.");
+      setStatus("Could not load alumni.");
     }
 
     root.querySelector("[data-alumni-q]")?.addEventListener("input", paintTable);
@@ -201,7 +201,7 @@ if (!root) {
         await reload();
         setStatus(zh() ? "已儲存，並寫入稽核紀錄。" : "Saved. An audit record was written.");
       } catch (error) {
-        setStatus(error.message || "Could not save alumni.");
+        setStatus("Could not save alumni.");
       }
     });
 
@@ -226,7 +226,7 @@ if (!root) {
           await reload();
           setStatus(zh() ? "已刪除。" : "Deleted.");
         } catch (error) {
-          setStatus(error.message || "Could not delete.");
+          setStatus("Could not delete.");
         }
       }
     });
@@ -269,7 +269,7 @@ if (!root) {
         await reload();
         setStatus(`${zh() ? "已匯入" : "Imported"} ${saved}.${extra}`);
       } catch (error) {
-        setStatus(error.message || "Import failed.");
+        setStatus("Import failed.");
       }
     });
 

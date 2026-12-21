@@ -1,3 +1,5 @@
+-- Do not run this file on a database that already has supabase/migrations applied.
+-- Public faculty reads stay open. Writes belong to the office functions.
 -- imMBA assignment #6 — run this in the Supabase SQL editor of project immba-backend.
 -- After this: Storage → create a public bucket named faculty-photos if the insert below is blocked.
 -- Then set Vercel env VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, or paste them in AdminFaculty.
@@ -43,9 +45,6 @@ drop policy if exists faculty_delete_public on public.faculty;
 -- Prototype uses the anon key from the static site (local admin login is not a Supabase JWT).
 -- Tighten these after Super Admin / auth.users is wired.
 create policy faculty_select_public on public.faculty for select using (true);
-create policy faculty_insert_public on public.faculty for insert with check (true);
-create policy faculty_update_public on public.faculty for update using (true) with check (true);
-create policy faculty_delete_public on public.faculty for delete using (true);
 
 -- Lecture roles: pending → admin → super_admin. Not used by local login yet.
 create table if not exists public.profiles (
@@ -71,12 +70,6 @@ drop policy if exists faculty_photos_public_delete on storage.objects;
 
 create policy faculty_photos_public_read
   on storage.objects for select using (bucket_id = 'faculty-photos');
-create policy faculty_photos_public_write
-  on storage.objects for insert with check (bucket_id = 'faculty-photos');
-create policy faculty_photos_public_update
-  on storage.objects for update using (bucket_id = 'faculty-photos');
-create policy faculty_photos_public_delete
-  on storage.objects for delete using (bucket_id = 'faculty-photos');
 
 -- Seed one required-shape row. Push the rest from AdminFaculty → Seed from local prototype.
 insert into public.faculty (

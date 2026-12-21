@@ -1,3 +1,5 @@
+-- Do not run this file on a database that already has supabase/migrations applied.
+-- A missing session is USER. Audit functions require a signed-in office role.
 -- Back-office audit log, version snapshots, and point-in-time rollback.
 -- Run after schema-auth.sql. Writes go through SECURITY DEFINER RPCs only.
 -- Role map: super_admin → SUPER_ADMIN, admin → ADMIN, marketplace/pending → USER.
@@ -135,7 +137,7 @@ as $$
     when 'marketplace' then 'USER'
     when 'pending' then 'USER'
     when 'rejected' then 'USER'
-    else case when auth.uid() is null then 'SUPER_ADMIN' else 'USER' end
+    else 'USER'
   end
 $$;
 
@@ -147,7 +149,7 @@ as $$
 declare
   tier text := audit.tier();
 begin
-  if tier = 'USER' and auth.uid() is not null then
+  if auth.uid() is null or tier = 'USER' then
     raise exception 'Forbidden' using errcode = '42501';
   end if;
   return tier;
@@ -534,12 +536,12 @@ begin
 end;
 $$;
 
-grant execute on function public.audit_write(text, text, text, text, text, jsonb, jsonb, jsonb, text, boolean, boolean) to anon, authenticated;
-grant execute on function public.audit_list(int, text) to anon, authenticated;
-grant execute on function public.audit_verify_integrity() to anon, authenticated;
-grant execute on function public.audit_restore_single(uuid, text) to anon, authenticated;
-grant execute on function public.audit_rollback_preview(timestamptz, uuid) to anon, authenticated;
-grant execute on function public.audit_rollback_execute(timestamptz, text, uuid) to anon, authenticated;
+grant execute on function public.audit_write(text, text, text, text, text, jsonb, jsonb, jsonb, text, boolean, boolean) to authenticated;
+grant execute on function public.audit_list(int, text) to authenticated;
+grant execute on function public.audit_verify_integrity() to authenticated;
+grant execute on function public.audit_restore_single(uuid, text) to authenticated;
+grant execute on function public.audit_rollback_preview(timestamptz, uuid) to authenticated;
+grant execute on function public.audit_rollback_execute(timestamptz, text, uuid) to authenticated;
 
 create or replace function public.audit_list_versions(p_entity_type text, p_entity_id text)
 returns setof public.entity_version_snapshots
@@ -561,4 +563,4 @@ begin
 end;
 $$;
 
-grant execute on function public.audit_list_versions(text, text) to anon, authenticated;
+grant execute on function public.audit_list_versions(text, text) to authenticated;

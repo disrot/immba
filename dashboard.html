@@ -21,29 +21,7 @@
   </head>
   <body class="office-page" data-title-key="dash.title">
     <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
-    <script>
-      (function () {
-        var role = "";
-        var intent = "";
-        try {
-          var auth = JSON.parse(localStorage.getItem("immba-auth") || "null") || {};
-          role = auth.role || "";
-          intent = auth.intent || "";
-        } catch (error) {
-          role = "";
-        }
-        if (role === "admin" || role === "super_admin") return;
-        if (role === "marketplace" || intent === "marketplace") {
-          location.replace("marketplace.html");
-          return;
-        }
-        if (role === "pending" || role === "rejected") {
-          location.replace(role === "rejected" ? "pending.html?blocked=1" : "pending.html");
-          return;
-        }
-        location.replace("login.html");
-      })();
-    </script>
+    <script type="module" src="js/office-gate.js"></script>
     <div class="k-loader" data-office-loader data-size="md">
       <div class="k-loader-rings" aria-hidden="true">
         <span class="k-loader-ring k-loader-ring-outer"></span>
