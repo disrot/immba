@@ -1,5 +1,6 @@
 import { createRoot, type Root } from "react-dom/client";
 import { RollingNumber } from "@/components/kokonutui/rolling-number";
+import { displayMeta } from "../js/currency.js?v=fx1";
 import "./kokonut.css?v=kit2";
 
 export type TotalRow = {
@@ -9,8 +10,13 @@ export type TotalRow = {
   strong?: boolean;
 };
 
-const figure = (amount: number, locale: string) =>
-  `NT$${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(amount)}`;
+const figure = (amount: number, locale: string) => {
+  const meta = displayMeta();
+  return `${meta.symbol}${new Intl.NumberFormat(locale, {
+    minimumFractionDigits: meta.digits,
+    maximumFractionDigits: meta.digits,
+  }).format(amount)}`;
+};
 
 export function BagTotals({
   rows,
