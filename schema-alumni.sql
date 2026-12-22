@@ -1,3 +1,5 @@
+-- Do not run this file on a database that already has supabase/migrations applied.
+-- Alumni rows stay office-only.
 -- Assignment #7 alumni office. Run after schema-auth.sql.
 -- Degree program is a controlled list: Bachelor | Master | Doctoral | Other.
 -- Every create, update, delete, and batch import writes a row to alumni_audit.
@@ -30,10 +32,6 @@ drop policy if exists alumni_insert_public on public.alumni;
 drop policy if exists alumni_update_public on public.alumni;
 drop policy if exists alumni_delete_public on public.alumni;
 
-create policy alumni_select_public on public.alumni for select using (true);
-create policy alumni_insert_public on public.alumni for insert with check (true);
-create policy alumni_update_public on public.alumni for update using (true) with check (true);
-create policy alumni_delete_public on public.alumni for delete using (true);
 
 create table if not exists public.alumni_audit (
   id text primary key default gen_random_uuid()::text,
@@ -54,5 +52,3 @@ alter table public.alumni_audit enable row level security;
 drop policy if exists alumni_audit_select_public on public.alumni_audit;
 drop policy if exists alumni_audit_insert_public on public.alumni_audit;
 
-create policy alumni_audit_select_public on public.alumni_audit for select using (true);
-create policy alumni_audit_insert_public on public.alumni_audit for insert with check (true);

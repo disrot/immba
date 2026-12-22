@@ -1374,7 +1374,7 @@ export const initListing = () => {
         }));
         void paintBagBadge();
       } catch (error) {
-        window.dispatchEvent(new CustomEvent("immba:toast", { detail: { message: error.message, error: true } }));
+        window.dispatchEvent(new CustomEvent("immba:toast", { detail: { message: "That request could not be completed.", error: true } }));
       }
       return;
     }

@@ -1,7 +1,7 @@
 import { getAuthSession, rpc } from "./supabase.js?v=secure1";
 import { PACKETS } from "./marketplace.js?v=fx2";
 import { rotatedPackets } from "./shelf-rotation.js?v=pass2";
-import { HOLD_MS, availableQty, clearHold, defaultOnHand, holdListing, isGeneratedListing, placeOrders, quoteLines, releaseExpired, syncC2c } from "./trade.js?v=lab4";
+import { HOLD_MS, availableQty, clearHold, defaultOnHand, holdListing, isGeneratedListing, placeOrders, quoteLines, releaseExpired, savePlacedOrders, syncC2c } from "./trade.js?v=lab4";
 import { pushTradeNotice } from "./trade-notices.js?v=lab1";
 import { convertAmount, currencyCode, displayMeta, formatMoney } from "./currency.js?v=fx1";
 
@@ -400,7 +400,6 @@ list?.addEventListener("click", (event) => {
 const receiveOrder = () =>
   new Promise((resolve) => {
     const zh = document.body?.dataset.lang === "zh";
-    const shelfOnly = shown.length > 0 && shown.every((item) => item.generated || item.sellerId === "shelf");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const quote = quoteLines(shown);
     const sellers = [...new Set(shown.map((item) => item.sellerName || "imMBA shelf"))];
@@ -409,12 +408,12 @@ const receiveOrder = () =>
       ? [
           { id: "shelf", title: "連上 imMBA 書架", detail: "確認教材還在架上" },
           { id: "seller", title: "連上賣方", detail: seller },
-          { id: "order", title: "寫入你的訂單", detail: shelfOnly ? "書架會直接接受付款" : "同學刊登仍由賣方確認付款" },
+          { id: "order", title: "寫入你的訂單", detail: "訂單會先存成待付款，付款尚未接通" },
         ]
       : [
           { id: "shelf", title: "Connecting to the imMBA shelf", detail: "Checking the books are still there" },
           { id: "seller", title: "Connecting to the seller", detail: seller },
-          { id: "order", title: "Connecting to your order", detail: shelfOnly ? "Shelf listings accept the payment" : "A classmate still confirms payment" },
+          { id: "order", title: "Connecting to your order", detail: "The order is saved as waiting for payment. Payment is not connected." },
         ];
     const gate = document.createElement("div");
     gate.className = "listing-gate transfer-gate";
@@ -546,6 +545,7 @@ const placeBagOrder = async () => {
         });
       }
     }
+    await savePlacedOrders(created);
     writeLocal([]);
     for (const item of shown) {
       try {
@@ -558,7 +558,7 @@ const placeBagOrder = async () => {
   } catch (error) {
     document.querySelector(".listing-gate")?.remove();
     document.body.classList.remove("is-gated");
-    if (status) status.textContent = error.message || "Could not place this order.";
+    if (status) status.textContent = "Could not place this order.";
     placing = false;
     if (button) {
       button.disabled = shown.length === 0;
@@ -618,12 +618,12 @@ if (params.get("listing")) {
         status.textContent = "Held in this browser. A classmate listing is saved on the server once you are signed in.";
         return paint();
       } catch (error) {
-        status.textContent = error.message;
+        status.textContent = "Could not hold that book.";
       }
     });
 } else {
   void syncC2c();
   paint().catch((error) => {
-    status.textContent = error.message;
+    status.textContent = "Could not load the bag.";
   });
 }

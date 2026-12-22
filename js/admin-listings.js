@@ -54,10 +54,10 @@ if (!root) {
 
   const reload = async () => {
     try {
-      const listings = (await rest("listings?select=*&order=created_at.desc")) || [];
+      const listings = (await rest("listings?select=*&order=created_at.desc&limit=200")) || [];
       let emails = {};
       try {
-        const profiles = (await rest("profiles?select=id,email")) || [];
+        const profiles = (await rest("profiles?select=id,email&limit=200")) || [];
         emails = Object.fromEntries(profiles.map((row) => [row.id, row.email || ""]));
       } catch {
         emails = {};
@@ -70,7 +70,7 @@ if (!root) {
         status.textContent = rows.length ? `${rows.length} on Marketplace.` : "";
       }
     } catch (error) {
-      if (status) status.textContent = error.message || "Could not load listings.";
+      if (status) status.textContent = "Could not load listings.";
     }
   };
 
@@ -83,7 +83,7 @@ if (!root) {
       await removeListing(id);
       await reload();
     } catch (error) {
-      if (status) status.textContent = error.message || "Could not remove listing.";
+      if (status) status.textContent = "Could not remove listing.";
     }
   });
 

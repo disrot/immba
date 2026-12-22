@@ -165,19 +165,11 @@ if (!root) {
 
   const reload = async () => {
     try {
-      try {
-        allRows = (await rest("profiles?select=id,email,display_name,role,intent,pages,created_at&order=created_at.desc")) || [];
-      } catch {
-        try {
-          allRows = (await rest("profiles?select=id,email,role,intent,pages,created_at&order=created_at.desc")) || [];
-        } catch {
-          allRows = (await rest("profiles?select=id,email,role,intent,created_at&order=created_at.desc")) || [];
-        }
-      }
+      allRows = (await rpc("office_list_profiles")) || [];
       allRows.sort((a, b) => Number(b.role === "pending") - Number(a.role === "pending"));
       paint();
     } catch (error) {
-      if (status) status.textContent = error.message || "Could not load accounts. Run schema-auth.sql.";
+      if (status) status.textContent = "Could not load accounts.";
     }
   };
 
@@ -199,7 +191,7 @@ if (!root) {
         await rpc("office_delete_account", { p_id: id });
         await reload();
     } catch (error) {
-      if (status) status.textContent = error.message || "Could not delete that account.";
+      if (status) status.textContent = "Could not delete that account.";
     }
   });
 
@@ -226,7 +218,7 @@ if (!root) {
         await saveRow(id, current.role, pages);
       }
     } catch (error) {
-      if (status) status.textContent = error.message || "Update failed. Run schema-auth.sql to add pages.";
+      if (status) status.textContent = "Update failed.";
     }
   });
 

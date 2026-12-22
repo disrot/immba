@@ -23,7 +23,7 @@ form.querySelector("[data-save]").addEventListener("click", async () => {
     });
     status.textContent = "Draft saved.";
   } catch (error) {
-    status.textContent = error.message;
+    status.textContent = "That request could not be completed.";
   }
 });
 
@@ -38,6 +38,6 @@ form.addEventListener("submit", async (event) => {
     await rpc("workflow_submit", { p_workflow: form.elements.workflow.value });
     status.textContent = "Submitted. You will get a status email without attachments.";
   } catch (error) {
-    status.textContent = error.message;
+    status.textContent = "That request could not be completed.";
   }
 });

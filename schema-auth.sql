@@ -1,3 +1,4 @@
+-- Do not run this file on a database that already has supabase/migrations applied.
 -- Additive auth roles + marketplace listings. Run in the SQL editor after schema.sql.
 -- Staff signups start as pending until a super admin (or local office login) approves them.
 -- Marketplace signups become marketplace and can post listings after email confirmation.
@@ -64,8 +65,8 @@ drop policy if exists profiles_insert_own on public.profiles;
 drop policy if exists profiles_update_super on public.profiles;
 drop policy if exists profiles_update_office on public.profiles;
 
--- Prototype: the static office login uses the anon key, not a JWT, same as faculty writes.
-create policy profiles_select_office on public.profiles for select using (true);
+-- Do not run this file on a database that already has supabase/migrations applied.
+create policy profiles_select_office on public.profiles for select using (auth.uid() = id);
 create policy profiles_insert_own
   on public.profiles for insert
   with check (
@@ -74,8 +75,8 @@ create policy profiles_insert_own
   );
 create policy profiles_update_office
   on public.profiles for update
-  using (true)
-  with check (role in ('pending', 'admin', 'super_admin', 'marketplace', 'rejected'));
+  using (auth.uid() = id)
+  with check (auth.uid() = id and role in ('pending', 'marketplace'));
 
 insert into public.profiles (id, email, role, intent, display_name)
 select
@@ -139,11 +140,8 @@ create policy listings_delete_owner
     auth.uid() = seller_id
     or public.current_role() in ('admin', 'super_admin')
   );
--- Prototype office login (admin/123456) uses the anon key, not a staff JWT.
 drop policy if exists listings_delete_office on public.listings;
-create policy listings_delete_office on public.listings for delete using (true);
 drop policy if exists listings_update_office on public.listings;
-create policy listings_update_office on public.listings for update using (true) with check (true);
 
 insert into storage.buckets (id, name, public)
 values ('marketplace-photos', 'marketplace-photos', true)
@@ -154,8 +152,6 @@ drop policy if exists marketplace_photos_public_write on storage.objects;
 
 create policy marketplace_photos_public_read
   on storage.objects for select using (bucket_id = 'marketplace-photos');
-create policy marketplace_photos_public_write
-  on storage.objects for insert with check (bucket_id = 'marketplace-photos');
 
 create or replace function public.office_delete_account(p_id uuid)
 returns void
@@ -168,7 +164,7 @@ declare
 begin
   me := coalesce(
     (select role from public.profiles where id = auth.uid()),
-    case when auth.uid() is null then 'super_admin' else '' end
+    ''
   );
   if me <> 'super_admin' then
     raise exception 'Forbidden' using errcode = '42501';
@@ -181,4 +177,5 @@ begin
 end;
 $$;
 
-grant execute on function public.office_delete_account(uuid) to anon, authenticated;
+revoke all on function public.office_delete_account(uuid) from public, anon;
+grant execute on function public.office_delete_account(uuid) to authenticated;

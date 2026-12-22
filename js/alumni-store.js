@@ -121,7 +121,7 @@ const payload = (row) => {
 };
 
 export const listAlumni = async () => {
-  const rows = await cloud("alumni?select=*&order=full_name.asc");
+  const rows = await cloud("alumni?select=*&order=full_name.asc&limit=200");
   return Array.isArray(rows) ? rows.map(normalizeAlumni) : [];
 };
 

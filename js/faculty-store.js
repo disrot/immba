@@ -87,7 +87,7 @@ const sortRows = (rows) =>
 const cloudFaculty = (path, options = {}) => rest(path, options);
 
 const listCloudFaculty = async () => {
-  const rows = await cloudFaculty("faculty?select=*&order=sort_order.asc,name.asc");
+  const rows = await cloudFaculty("faculty?select=*&order=sort_order.asc,name.asc&limit=200");
   if (!Array.isArray(rows)) throw new Error("Supabase faculty table did not return a list.");
   return writeCache(sortRows(rows));
 };

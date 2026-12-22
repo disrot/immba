@@ -63,8 +63,10 @@ const fail = async (res) => {
   } catch {
     /* keep text */
   }
-  throw new Error(message);
+  throw new Error("That request could not be completed.");
 };
+
+export const publicError = () => "That request could not be completed.";
 
 export const rest = async (path, { method = "GET", body, headers: extra, anon = false, token: tokenArg } = {}) => {
   if (!url || !key) throw new Error("Supabase is not connected");
@@ -90,7 +92,7 @@ export const rest = async (path, { method = "GET", body, headers: extra, anon = 
 
 export const rpc = async (name, args = {}) => {
   const { data, error } = await supabase.rpc(name, args);
-  if (error) throw new Error(error.message || "Request failed");
+  if (error) throw new Error("That request could not be completed.");
   return data;
 };
 
@@ -101,7 +103,7 @@ export const authApi = async (path, { method = "POST", body } = {}) => {
       password: body.password,
       options: { data: body.data || {}, emailRedirectTo: body.emailRedirectTo },
     });
-    if (error) throw new Error(error.message);
+    if (error) throw new Error("That request could not be completed.");
     const identities = data.user?.identities;
     const already = Array.isArray(identities) && identities.length === 0;
     return {
@@ -114,22 +116,22 @@ export const authApi = async (path, { method = "POST", body } = {}) => {
   }
   if (path.startsWith("token")) {
     const { data, error } = await supabase.auth.signInWithPassword({ email: body.email, password: body.password });
-    if (error) throw new Error(error.message);
+    if (error) throw new Error("That request could not be completed.");
     return { access_token: data.session?.access_token, refresh_token: data.session?.refresh_token, user: data.user };
   }
   if (path.startsWith("recover")) {
     const { error } = await supabase.auth.resetPasswordForEmail(body.email, { redirectTo: body.redirectTo });
-    if (error) throw new Error(error.message);
+    if (error) throw new Error("That request could not be completed.");
     return {};
   }
   if (path === "user" && method === "PUT") {
     const { data, error } = await supabase.auth.updateUser({ password: body.password });
-    if (error) throw new Error(error.message);
+    if (error) throw new Error("That request could not be completed.");
     return data;
   }
   if (path === "user") {
     const { data, error } = await supabase.auth.getUser();
-    if (error) throw new Error(error.message);
+    if (error) throw new Error("That request could not be completed.");
     return data.user;
   }
   throw new Error("Unsupported auth request");
@@ -144,7 +146,7 @@ const uploadImage = async (bucket, file) => {
   const ext = type === "image/png" ? "png" : type === "image/webp" ? "webp" : type === "image/gif" ? "gif" : "jpg";
   const path = `${userData.user.id}/${crypto.randomUUID()}.${ext}`;
   const { error } = await supabase.storage.from(bucket).upload(path, file, { contentType: type, upsert: false });
-  if (error) throw new Error(error.message);
+  if (error) throw new Error("That request could not be completed.");
   return supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl;
 };
 

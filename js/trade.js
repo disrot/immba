@@ -324,25 +324,18 @@ export const placeOrders = ({ buyer, buyerEmail, lines }) => {
       sellerNet: quote.sellerNet,
       total: quote.total,
       updatedAt: now,
-      status: shelfOrder ? "payment_confirmed" : "waiting_payment",
-      payBy: shelfOrder ? "" : new Date(payByMs).toISOString(),
+      status: "waiting_payment",
+      payBy: new Date(payByMs).toISOString(),
       createdAt: now,
-      history: shelfOrder
-        ? [
-            { status: "placed", at: now },
-            { status: "waiting_payment", at: now },
-            { status: "payment_confirmed", at: now },
-          ]
-        : [
-            { status: "placed", at: now },
-            { status: "waiting_payment", at: now },
-          ],
+      history: [
+        { status: "placed", at: now },
+        { status: "waiting_payment", at: now },
+      ],
     };
     data.orders.unshift(order);
     created.push(order);
   }
   write(data);
-  for (const order of created) void pushC2c(order, "place");
   return created;
 };
 
@@ -369,7 +362,6 @@ export const sellerOwns = (order, who) => {
   const userId = norm(typeof who === "string" ? "" : who?.user?.id || who?.id);
   const keys = new Set([email, userId].filter(Boolean));
   const marks = [order.sellerId, order.sellerEmail, order.sellerUserId].map(norm).filter((value) => value && value !== "shelf");
-  if (marks.includes("local")) return true;
   if (marks.some((value) => keys.has(value))) return true;
   const ids = (order.items || []).map((item) => item.id).filter(Boolean);
   if (!ids.length || ids.some((id) => isGeneratedListing(id))) return false;
@@ -439,15 +431,14 @@ const newer = (order, other) => {
 };
 
 const pushC2c = async (payload, kind) => {
-  try {
-    const { rpc, supabase } = await import("./supabase.js?v=secure2");
-    if (kind === "place") await rpc("c2c_place", { p_order: payload });
-    else if (kind === "advance") await rpc("c2c_advance", { p_order: payload });
-    else await rpc("c2c_hand", { p_listing: payload.id, p_on_hand: payload.onHand });
-    if (kind !== "hand") await supabase.functions.invoke("process-email-outbox", { body: {} });
-  } catch {
-    /* This browser keeps the order when the shared desk is offline. */
-  }
+  const { rpc } = await import("./supabase.js?v=secure2");
+  if (kind === "place") await rpc("c2c_place", { p_order: payload });
+  else if (kind === "advance") await rpc("c2c_advance", { p_order: payload });
+  else await rpc("c2c_hand", { p_listing: payload.id, p_on_hand: payload.onHand });
+};
+
+export const savePlacedOrders = async (orders) => {
+  for (const order of orders) await pushC2c(order, "place");
 };
 
 let pulling = false;

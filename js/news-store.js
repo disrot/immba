@@ -273,7 +273,7 @@ const fromRow = (row, index = 0) =>
 const cloudNews = (path, options = {}) => rest(path, options);
 
 const listCloudNews = async () => {
-  const rows = await cloudNews("news?select=*&order=sort_order.asc,date.desc");
+  const rows = await cloudNews("news?select=*&order=sort_order.asc,date.desc&limit=200");
   return Array.isArray(rows) ? rows.map(fromRow) : [];
 };
 

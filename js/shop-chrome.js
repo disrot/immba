@@ -130,7 +130,7 @@ const addQuick = (id) => {
     });
     void paintBagBadge();
   } catch (error) {
-    shopToast(error.message || t("Could not add that book.", "無法加入這本書。"), { error: true });
+    shopToast(t("Could not add that book.", "無法加入這本書。"), { error: true });
   }
 };
 
