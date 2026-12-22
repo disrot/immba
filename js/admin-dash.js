@@ -3,7 +3,7 @@ import { initOfficeBento } from "./office-bento.js?v=bento1";
 import { worldMapSvg } from "./world-map.js";
 import { allowedOfficePages } from "./auth.js?v=secure1";
 
-const COLORS = ["#163300", "#8c6a3a", "#5c5346", "#c4a574", "#3d4a36"];
+const COLORS = ["#163300", "#3d4a36", "#9fe870", "#75d646", "#10240a"];
 
 const esc = (value) =>
   String(value ?? "")
@@ -118,7 +118,7 @@ const points = (values, width, height, pad) => {
   });
 };
 
-const barChart = (days, key, color = "#0071e3") => {
+const barChart = (days, key, color = "#163300") => {
   const width = 640;
   const height = 150;
   const pad = 18;
@@ -176,8 +176,8 @@ const areaChart = (days) => {
     })
     .join("");
   return `<svg viewBox="0 0 ${width} ${height}" role="img">
-    <polyline class="office-area" points="${viewPts.join(" ")} ${close}" fill="rgba(159,232,112,.35)" stroke="none"></polyline>
-    <polyline class="office-area" points="${visitPts.join(" ")} ${close}" fill="rgba(22,51,0,.12)" stroke="none"></polyline>
+    <polyline class="office-area" points="${viewPts.join(" ")} ${close}" fill="#9fe870" fill-opacity="0.35" stroke="none"></polyline>
+    <polyline class="office-area" points="${visitPts.join(" ")} ${close}" fill="#163300" fill-opacity="0.12" stroke="none"></polyline>
     <polyline class="office-line" points="${viewPts.join(" ")}" fill="none" stroke="#9fe870" stroke-width="2.4"></polyline>
     <polyline class="office-line" points="${visitPts.join(" ")}" fill="none" stroke="#75d646" stroke-width="2"></polyline>
     <polyline class="office-line" points="${visitorPts.join(" ")}" fill="none" stroke="#163300" stroke-width="1.6"></polyline>
@@ -482,12 +482,12 @@ export const initAdminDash = () => {
         node.textContent = rangeText;
       });
       writeHtml(chart, areaChart(data.days));
-      writeHtml(viewsChart, barChart(data.days, "count", "#0071e3"));
-      writeHtml(visitsChart, barChart(data.days, "visits", "#ff3b30"));
-      writeHtml(clicksChart, barChart(data.days, "clicks", "#ff3b30"));
+      writeHtml(viewsChart, barChart(data.days, "count", "#163300"));
+      writeHtml(visitsChart, barChart(data.days, "visits", "#8a1f11"));
+      writeHtml(clicksChart, barChart(data.days, "clicks", "#8a1f11"));
       writeHtml(visitorsChart, spark(data.days, "visitors", "#163300"));
-      writeHtml(bounceChart, spark(data.days, "bounce", "#ff3b30"));
-      writeHtml(timeChart, spark(data.days, "time", "#0071e3"));
+      writeHtml(bounceChart, spark(data.days, "bounce", "#8a1f11"));
+      writeHtml(timeChart, spark(data.days, "time", "#163300"));
       writeHtml(exitChart, spark(data.days, "exit", "#75d646"));
       writeHtml(returningChart, spark(data.days, "visitors", "#9fe870"));
       writeHtml(content, lineChart(data.days));

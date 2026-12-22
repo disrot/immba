@@ -1,20 +1,65 @@
-@source "./components/kokonutui";
-@source "./shop-kokonut.tsx";
-@source "./fluid-menu-mount.tsx";
-@source "./components/ui/fluid-menu.tsx";
-@source "./components/ui/kinetic-text.tsx";
-@source "./components/ui/interactive-hover-button.tsx";
-@source "./components/ui/dock.tsx";
-@source "./components/ui/light-rays.tsx";
-@source "./components/ui/product-tour.tsx";
+@source "./";
+@source "./components";
 @layer theme, utilities;
 
 @import "tailwindcss/theme.css" layer(theme);
 @custom-variant dark (&:where(.dark, .dark *));
 @import "tailwindcss/utilities.css" layer(utilities);
 
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--card);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-warning-surface: var(--warning-surface);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--ring);
+  --color-inverse: var(--text-on-dark);
+}
+
+:root {
+  --surface: #f4f7f1;
+  --surface-raised: #ffffff;
+  --surface-sunken: #eaf3e1;
+  --surface-dark: #163300;
+  --text: #163300;
+  --text-muted: #3d4a36;
+  --text-on-dark: #ffffff;
+  --accent: #9fe870;
+  --ctrl-primary-bg: #9fe870;
+  --ctrl-primary-text: #163300;
+  --border: #e6e4dd;
+  --background: var(--surface);
+  --foreground: var(--text);
+  --card: var(--surface-raised);
+  --card-foreground: var(--text);
+  --primary: var(--ctrl-primary-bg);
+  --primary-foreground: var(--ctrl-primary-text);
+  --muted: var(--surface-sunken);
+  --muted-foreground: var(--text-muted);
+  --destructive: #8a1f11;
+  --ring: var(--text);
+  --success: #1f6b12;
+  --warning: #7a4b08;
+  --warning-surface: #fff8eb;
+}
+
 /* Keep the office cards light when the system is in dark mode. */
-.office-bento-root [class~="bg-white"] {
-  background-color: #fff;
-  border-color: #e4e4e7;
+.office-bento-root [class~="bg-card"] {
+  background-color: var(--card);
+  border-color: var(--border);
 }

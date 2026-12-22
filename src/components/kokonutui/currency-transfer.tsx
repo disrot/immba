@@ -171,10 +171,10 @@ function StepNode({ state }: { state: StepState }) {
         className={cn(
           "absolute inset-0 rounded-full border-[1.5px] transition-colors duration-200 ease-out",
           (state === "pending" || state === "active") &&
-            "border-zinc-200 dark:border-zinc-700",
+            "border-border dark:border-border",
           state === "done" &&
-            "border-zinc-900 bg-zinc-900 dark:border-zinc-100 dark:bg-zinc-100",
-          state === "failed" && "border-red-500 bg-red-500"
+            "border-foreground bg-foreground dark:border-border dark:bg-muted",
+          state === "failed" && "border-destructive bg-destructive"
         )}
       />
       {state === "active" && (
@@ -186,7 +186,7 @@ function StepNode({ state }: { state: StepState }) {
         >
           <svg
             aria-hidden="true"
-            className="size-full animate-spin text-zinc-900 [animation-duration:750ms] motion-reduce:animate-none dark:text-zinc-100"
+            className="size-full animate-spin text-foreground [animation-duration:750ms] motion-reduce:animate-none dark:text-inverse"
             fill="none"
             viewBox="0 0 20 20"
           >
@@ -202,7 +202,7 @@ function StepNode({ state }: { state: StepState }) {
       {state === "done" && (
         <svg
           aria-hidden="true"
-          className="relative size-3 text-white dark:text-zinc-900"
+          className="relative size-3 text-inverse dark:text-foreground"
           fill="none"
           viewBox="0 0 12 12"
         >
@@ -222,7 +222,7 @@ function StepNode({ state }: { state: StepState }) {
       {state === "failed" && (
         <XIcon
           aria-hidden="true"
-          className="relative size-3 text-white"
+          className="relative size-3 text-inverse"
           strokeWidth={3}
         />
       )}
@@ -246,7 +246,7 @@ function TxnId({ id }: { id: string }) {
   return (
     <button
       aria-label={copied ? "Reference copied" : `Copy reference ${id}`}
-      className="-mx-1.5 -my-1 inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 font-mono text-zinc-600 transition-colors duration-150 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-400/50 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+      className="-mx-2 -my-1 inline-flex items-center gap-2 rounded-md px-2 py-1 font-mono text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/50 dark:text-muted-foreground dark:hover:bg-foreground dark:hover:text-inverse"
       onClick={() => {
         navigator.clipboard
           ?.writeText(id)
@@ -265,7 +265,7 @@ function TxnId({ id }: { id: string }) {
         <CheckIcon
           className={cn(
             icon,
-            "text-emerald-600 dark:text-emerald-400",
+            "text-success dark:text-success",
             copied ? "opacity-100" : "opacity-0 blur-[2px]"
           )}
           strokeWidth={3}
@@ -280,17 +280,17 @@ const STATUSES: TransferStatus[] = ["processing", "completed", "failed"];
 const PILL: Record<TransferStatus, { label: string; className: string }> = {
   processing: {
     label: "In progress",
-    className: "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300",
+    className: "bg-muted text-muted-foreground dark:bg-foreground dark:text-muted-foreground",
   },
   completed: {
     label: "Arrived",
     className:
-      "bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300",
+      "bg-success/10 text-success dark:bg-success/10 dark:text-success",
   },
   failed: {
     label: "Failed",
     className:
-      "bg-red-500/10 text-red-700 dark:bg-red-400/10 dark:text-red-300",
+      "bg-destructive/10 text-destructive dark:bg-destructive/10 dark:text-destructive",
   },
 };
 
@@ -392,8 +392,8 @@ export default function CurrencyTransfer({
   return (
     <div
       className={cn(
-        "mx-auto w-full max-w-sm rounded-2xl bg-white p-5 ring-1 ring-zinc-200/80 dark:bg-zinc-900 dark:ring-zinc-800",
-        "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-12px_rgb(0_0_0/0.12)]",
+        "mx-auto w-full max-w-sm rounded-2xl bg-card p-5 ring-1 ring-border/80 dark:bg-foreground dark:ring-border",
+        "shadow-sm",
         className
       )}
     >
@@ -415,15 +415,15 @@ export default function CurrencyTransfer({
       <div className="flex items-center gap-3">
         <span
           aria-hidden="true"
-          className="flex size-9 shrink-0 items-center justify-center rounded-full bg-zinc-100 font-medium text-xs text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
+          className="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted font-medium text-xs text-foreground dark:bg-foreground dark:text-muted-foreground"
         >
           {initialsOf(recipient)}
         </span>
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="truncate font-medium text-sm text-zinc-900 dark:text-zinc-100">
+          <p className="truncate font-medium text-sm text-foreground dark:text-inverse">
             {recipient}
           </p>
-          <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="truncate text-xs text-muted-foreground dark:text-muted-foreground">
             {toAccount}
           </p>
         </div>
@@ -452,7 +452,7 @@ export default function CurrencyTransfer({
 
       {/* The amount converts in place once the conversion step is done. */}
       <div className="mt-6">
-        <p className="font-semibold text-4xl text-zinc-900 tracking-tight dark:text-zinc-50">
+        <p className="font-semibold text-4xl text-foreground tracking-tight dark:text-inverse">
           <span className="sr-only">
             {formatNumber(shown.amount, locale, digits)} {shown.currency}
           </span>
@@ -463,7 +463,7 @@ export default function CurrencyTransfer({
           />
           <RollingNumber value={formatNumber(shown.amount, locale, digits)} />
         </p>
-        <p className="mt-1 text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
+        <p className="mt-1 text-xs text-muted-foreground tabular-nums dark:text-muted-foreground">
           {summary ??
             `${formatNumber(from.amount, locale, digits)} ${from.currency} sent · ${formatNumber(to.amount, locale, digits)} ${to.currency} received`}
         </p>
@@ -479,10 +479,10 @@ export default function CurrencyTransfer({
                 <StepNode state={state} />
                 {!last && (
                   // When a step finishes, the rail runs down to the next one.
-                  <span className="relative my-1 w-[1.5px] flex-1 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
+                  <span className="relative my-1 w-[1.5px] flex-1 overflow-hidden rounded-full bg-muted dark:bg-foreground">
                     <span
                       className={cn(
-                        "absolute inset-0 origin-top bg-zinc-900 transition-[scale] motion-reduce:transition-none dark:bg-zinc-100",
+                        "absolute inset-0 origin-top bg-foreground transition-[scale] motion-reduce:transition-none dark:bg-muted",
                         index < done ? "scale-y-100" : "scale-y-0"
                       )}
                       style={{
@@ -521,9 +521,9 @@ export default function CurrencyTransfer({
                   className={cn(
                     "text-sm leading-5 transition-colors duration-200 ease-out",
                     state === "pending"
-                      ? "text-zinc-400 dark:text-zinc-500"
-                      : "text-zinc-900 dark:text-zinc-100",
-                    state === "failed" && "text-red-600 dark:text-red-400"
+                      ? "text-muted-foreground dark:text-muted-foreground"
+                      : "text-foreground dark:text-inverse",
+                    state === "failed" && "text-destructive dark:text-destructive"
                   )}
                 >
                   {/* Keyed, so changed words blur in rather than snap. */}
@@ -536,10 +536,10 @@ export default function CurrencyTransfer({
                 </p>
                 <p
                   className={cn(
-                    "mt-0.5 text-xs tabular-nums transition-colors duration-200 ease-out",
+                    "mt-1 text-xs tabular-nums transition-colors duration-200 ease-out",
                     state === "pending"
-                      ? "text-zinc-400 dark:text-zinc-500"
-                      : "text-zinc-500 dark:text-zinc-400"
+                      ? "text-muted-foreground dark:text-muted-foreground"
+                      : "text-muted-foreground dark:text-muted-foreground"
                   )}
                 >
                   <span
@@ -553,7 +553,7 @@ export default function CurrencyTransfer({
                 </p>
                 {state === "failed" && onRetry && (
                   <button
-                    className="mt-2 inline-flex h-7 animate-[kokonutui-ct-in_200ms_ease-out_150ms_both] items-center gap-1.5 rounded-md bg-zinc-900 px-2.5 font-medium text-white text-xs transition-colors duration-150 hover:bg-zinc-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-400/50 motion-reduce:animate-none dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
+                    className="mt-2 inline-flex h-7 animate-[kokonutui-ct-in_200ms_ease-out_150ms_both] items-center gap-2 rounded-md bg-foreground px-3 font-medium text-inverse text-xs transition-colors duration-150 hover:bg-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:animate-none dark:bg-muted dark:text-foreground dark:hover:bg-muted"
                     onClick={onRetry}
                     type="button"
                   >
@@ -567,9 +567,9 @@ export default function CurrencyTransfer({
         })}
       </ol>
 
-      <div className="mt-5 flex items-center justify-between border-zinc-100 border-t pt-4 text-xs dark:border-zinc-800">
+      <div className="mt-5 flex items-center justify-between border-border border-t pt-4 text-xs dark:border-border">
         <TxnId id={txnId} />
-        <span className="text-zinc-400 dark:text-zinc-500">
+        <span className="text-muted-foreground dark:text-muted-foreground">
           {note ?? `Rate locked ${timestamp}`}
         </span>
       </div>

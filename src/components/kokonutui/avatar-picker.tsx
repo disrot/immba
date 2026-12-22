@@ -76,7 +76,7 @@ const SHIRTS: readonly RGB[] = [
   [113, 113, 122],
   [244, 244, 245],
 ];
-const INK = "#18181b";
+const INK = "var(--foreground)";
 
 const SHAPE_KEYS = [
   "headW",
@@ -226,8 +226,10 @@ function lerpFace(a: Face, b: Face, t: number): Face {
   };
 }
 
-const rgb = (c: RGB, k = 1) =>
-  `rgb(${Math.round(c[0] * k)} ${Math.round(c[1] * k)} ${Math.round(c[2] * k)})`;
+const rgb = (c: RGB, k = 1) => {
+  const hex = (n: number) => Math.round(n * k).toString(16).padStart(2, "0");
+  return `#${hex(c[0])}${hex(c[1])}${hex(c[2])}`;
+};
 
 const n = round2;
 
@@ -670,12 +672,12 @@ function Coin({
         {[6, 5, 4, 3, 2, 1].map((z) => (
           <div
             aria-hidden="true"
-            className="absolute inset-0 rounded-full bg-zinc-300 dark:bg-zinc-600"
+            className="absolute inset-0 rounded-full bg-muted dark:bg-foreground"
             key={z}
             style={{ transform: `translateZ(-${z}px)` }}
           />
         ))}
-        <div className="absolute inset-0 overflow-hidden rounded-full ring-1 ring-black/10 ring-inset">
+        <div className="absolute inset-0 overflow-hidden rounded-full ring-1 ring-foreground/10 ring-inset">
           <MorphingFace
             blinkRef={blinkRef}
             look={look}
@@ -684,7 +686,7 @@ function Coin({
           />
           <motion.div
             aria-hidden="true"
-            className="absolute inset-0 bg-black"
+            className="absolute inset-0 bg-foreground"
             style={{ opacity: shade }}
           />
         </div>
@@ -999,14 +1001,14 @@ export default function AvatarPicker({
     <MotionConfig reducedMotion="user">
       <div
         className={cn(
-          "mx-auto w-full max-w-[360px] rounded-2xl border border-zinc-200 bg-white p-5 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100",
+          "mx-auto w-full max-w-[360px] rounded-2xl border border-border bg-card p-5 text-foreground dark:border-border dark:bg-background dark:text-inverse",
           className
         )}
         ref={rootRef}
       >
         <div className="space-y-1">
           <h2 className="font-semibold text-base tracking-tight">{title}</h2>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="text-sm text-muted-foreground dark:text-muted-foreground">
             {description}
           </p>
         </div>
@@ -1019,7 +1021,7 @@ export default function AvatarPicker({
             >
               <motion.svg
                 aria-hidden="true"
-                className="absolute inset-0 text-zinc-300 dark:text-zinc-700"
+                className="absolute inset-0 text-muted-foreground dark:text-foreground"
                 style={{ transform: bezelRotate }}
                 viewBox={`0 0 ${BEZEL} ${BEZEL}`}
               >
@@ -1040,7 +1042,7 @@ export default function AvatarPicker({
               {/* Fixed index mark the bezel turns under. */}
               <div
                 aria-hidden="true"
-                className="absolute top-0 left-1/2 h-3 w-0.5 -translate-x-1/2 rounded-full bg-zinc-900 dark:bg-zinc-100"
+                className="absolute top-0 left-1/2 h-3 w-0.5 -translate-x-1/2 rounded-full bg-foreground dark:bg-muted"
               />
               <Coin
                 angle={spinner.angle}
@@ -1060,7 +1062,7 @@ export default function AvatarPicker({
               <span className="max-w-[180px] truncate font-medium">
                 {displayName.trim() || "Anonymous"}
               </span>
-              <span className="font-mono text-zinc-400 tabular-nums dark:text-zinc-500">
+              <span className="font-mono text-muted-foreground tabular-nums dark:text-muted-foreground">
                 No. {pad3(shownVariant)}
               </span>
             </div>
@@ -1079,7 +1081,7 @@ export default function AvatarPicker({
                   <button
                     aria-label={`Option ${i + 1}: ${createFace(slotSeed).description}`}
                     aria-pressed={isSelected}
-                    className="group/slot relative size-10 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-zinc-100 dark:focus-visible:ring-offset-zinc-950"
+                    className="group/slot relative size-10 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-border dark:focus-visible:ring-offset-background"
                     // biome-ignore lint/suspicious/noArrayIndexKey: slots are fixed positions.
                     key={i}
                     onClick={() => choose(i)}
@@ -1097,18 +1099,18 @@ export default function AvatarPicker({
                       className={cn(
                         "absolute inset-0 rounded-full border transition-colors duration-150 ease-out",
                         isSelected
-                          ? "border-zinc-300 border-dashed bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900"
+                          ? "border-border border-dashed bg-muted dark:border-border dark:bg-foreground"
                           : "border-transparent"
                       )}
                     />
                     {isSelected ? (
                       <span
                         aria-hidden="true"
-                        className="absolute inset-0 m-auto size-1.5 rounded-full bg-zinc-400 dark:bg-zinc-500"
+                        className="absolute inset-0 m-auto size-1.5 rounded-full bg-muted dark:bg-muted"
                       />
                     ) : (
                       <motion.span
-                        className="absolute inset-0 overflow-hidden rounded-full ring-1 ring-black/10 ring-inset transition-shadow duration-150 ease-out group-hover/slot:shadow-[0_0_0_2px_rgb(212_212_216)] dark:group-hover/slot:shadow-[0_0_0_2px_rgb(63_63_70)]"
+                        className="absolute inset-0 overflow-hidden rounded-full ring-1 ring-foreground/10 ring-inset transition-shadow duration-150 ease-out group-hover/slot:shadow-sm dark:group-hover/slot:shadow-sm"
                         layoutId={`face-${i}`}
                         transition={FLY}
                       >
@@ -1122,7 +1124,7 @@ export default function AvatarPicker({
 
             <button
               aria-label="Shuffle avatar"
-              className="grid size-10 shrink-0 place-items-center rounded-full border border-zinc-200 text-zinc-600 outline-none transition-colors duration-150 ease-out hover:bg-zinc-100 hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:border-zinc-800 dark:text-zinc-400 dark:focus-visible:ring-zinc-100 dark:focus-visible:ring-offset-zinc-950 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+              className="grid size-10 shrink-0 place-items-center rounded-full border border-border text-muted-foreground outline-none transition-colors duration-150 ease-out hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-border dark:text-muted-foreground dark:focus-visible:ring-border dark:focus-visible:ring-offset-background dark:hover:bg-foreground dark:hover:text-inverse"
               onClick={shuffle}
               title="Shuffle"
               type="button"
@@ -1146,7 +1148,7 @@ export default function AvatarPicker({
           </label>
           <input
             autoComplete="name"
-            className="h-10 w-full rounded-lg border border-zinc-200 bg-transparent px-3 text-sm outline-none transition-colors duration-150 ease-out placeholder:text-zinc-400 focus-visible:border-zinc-400 focus-visible:ring-2 focus-visible:ring-zinc-900/10 dark:border-zinc-800 dark:focus-visible:border-zinc-600 dark:focus-visible:ring-zinc-100/10"
+            className="h-10 w-full rounded-lg border border-border bg-transparent px-3 text-sm outline-none transition-colors duration-150 ease-out placeholder:text-muted-foreground focus-visible:border-border focus-visible:ring-2 focus-visible:ring-ring/10 dark:border-border dark:focus-visible:border-border dark:focus-visible:ring-border/10"
             id={`${uid}-display-name`}
             maxLength={32}
             onChange={(e) => setName(e.target.value)}
@@ -1166,7 +1168,7 @@ export default function AvatarPicker({
         ) : null}
 
         <button
-          className="group/submit mt-4 flex h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-zinc-900 font-medium text-sm text-white outline-none transition-colors duration-150 ease-out hover:bg-zinc-800 focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-zinc-100 dark:text-zinc-900 dark:focus-visible:ring-zinc-100 dark:focus-visible:ring-offset-zinc-950 dark:hover:bg-white"
+          className="group/submit mt-4 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-foreground font-medium text-sm text-inverse outline-none transition-colors duration-150 ease-out hover:bg-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-muted dark:text-foreground dark:focus-visible:ring-border dark:focus-visible:ring-offset-background dark:hover:bg-card"
           disabled={!nameOk}
           onClick={() =>
             onComplete?.({

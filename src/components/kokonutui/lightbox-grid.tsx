@@ -198,7 +198,7 @@ function IconButton({
       aria-disabled={unavailable || undefined}
       aria-label={label}
       className={cn(
-        "flex size-10 items-center justify-center rounded-full bg-white/10 text-white transition-[background-color,opacity] duration-150 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white/70 aria-disabled:cursor-default aria-disabled:opacity-30 aria-disabled:hover:bg-white/10",
+        "flex size-10 items-center justify-center rounded-full bg-card/10 text-inverse transition-[background-color,opacity] duration-150 hover:bg-card/20 focus-visible:outline-2 focus-visible:outline-inverse/70 aria-disabled:cursor-default aria-disabled:opacity-30 aria-disabled:hover:bg-card/10",
         className
       )}
       onClick={onClick}
@@ -410,7 +410,7 @@ function Viewer({
     >
       <motion.div
         aria-hidden="true"
-        className="absolute inset-0 bg-zinc-950"
+        className="absolute inset-0 bg-background"
         onClick={() => onClose()}
         style={{ opacity: backdrop }}
       />
@@ -450,7 +450,7 @@ function Viewer({
         style={{ opacity: fade }}
       >
         <div className="pointer-events-auto absolute top-3 right-3 flex items-center gap-3 sm:top-4 sm:right-4">
-          <span className="text-sm text-white/60 tabular-nums">
+          <span className="text-sm text-inverse/60 tabular-nums">
             {index + 1} / {images.length}
           </span>
           <IconButton
@@ -491,7 +491,7 @@ function Viewer({
         </IconButton>
         {image.caption ? (
           <p
-            className="absolute inset-x-4 text-center text-sm text-white/80"
+            className="absolute inset-x-4 text-center text-sm text-inverse/80"
             style={{ top: rect.top + rect.height + 18 }}
           >
             {image.caption}
@@ -687,7 +687,7 @@ export default function LightboxGrid({
           >
             <button
               aria-label={`Open ${image.alt}`}
-              className="relative block aspect-square w-full overflow-hidden rounded-xl bg-zinc-100 outline-offset-2 focus-visible:outline-2 focus-visible:outline-zinc-900 dark:bg-zinc-800 dark:focus-visible:outline-white"
+              className="relative block aspect-square w-full overflow-hidden rounded-xl bg-muted outline-offset-2 focus-visible:outline-2 focus-visible:outline-foreground dark:bg-foreground"
               onClick={() => open(index)}
               ref={(node) => {
                 thumbs.current[index] = node;

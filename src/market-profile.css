@@ -7,8 +7,8 @@
   height: 2.5rem;
   border-radius: 999px;
   overflow: hidden;
-  border-color: #e6e4dd;
-  background: #fff;
+  border-color: var(--border);
+  background: var(--card);
 }
 
 .market-profile > button > span[aria-hidden="true"] {
@@ -33,6 +33,6 @@
 }
 
 .market-profile button[data-row="sign-out"] > span[aria-hidden="true"] {
-  background: #163300;
-  color: #9fe870;
+  background: var(--surface-dark);
+  color: var(--accent);
 }

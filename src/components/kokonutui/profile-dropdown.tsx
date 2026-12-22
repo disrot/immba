@@ -130,9 +130,9 @@ const STATUSES: {
   name: string;
   dot: string;
 }[] = [
-  { id: "online", label: "Online", name: "Online", dot: "bg-emerald-500" },
-  { id: "away", label: "Away", name: "Away", dot: "bg-amber-400" },
-  { id: "busy", label: "DND", name: "Do not disturb", dot: "bg-red-500" },
+  { id: "online", label: "Online", name: "Online", dot: "bg-success" },
+  { id: "away", label: "Away", name: "Away", dot: "bg-warning" },
+  { id: "busy", label: "DND", name: "Do not disturb", dot: "bg-destructive" },
 ];
 
 const THEMES = [
@@ -142,9 +142,9 @@ const THEMES = [
 ] as const;
 
 const AVATAR_TONES = [
-  "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900",
-  "bg-zinc-200 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-100",
-  "bg-zinc-100 text-zinc-500 ring-1 ring-zinc-200 ring-inset dark:bg-zinc-800 dark:text-zinc-300 dark:ring-zinc-700",
+  "bg-foreground text-inverse dark:bg-muted dark:text-foreground",
+  "bg-muted text-foreground dark:bg-foreground dark:text-inverse",
+  "bg-muted text-muted-foreground ring-1 ring-border ring-inset dark:bg-foreground dark:text-muted-foreground dark:ring-border",
 ];
 
 const WHITESPACE = /\s+/;
@@ -168,7 +168,7 @@ const NAV_KEYS = new Set([
 ]);
 
 const ITEM_CLASS =
-  "flex w-full cursor-default items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-left text-sm text-zinc-700 outline-none transition-colors duration-100 focus:bg-zinc-100 focus:text-zinc-950 dark:text-zinc-300 dark:focus:bg-zinc-800 dark:focus:text-zinc-50";
+  "flex w-full cursor-default items-center gap-3 rounded-[10px] px-3 py-2 text-left text-sm text-foreground outline-none transition-colors duration-100 focus:bg-muted focus:text-foreground dark:text-muted-foreground dark:focus:bg-foreground dark:focus:text-inverse";
 
 type Phase = "closed" | "open" | "closing";
 type Page = "main" | "accounts";
@@ -286,7 +286,7 @@ function Avatar({
       {dot ? (
         <span
           className={cn(
-            "absolute right-0 bottom-0 size-2.5 rounded-full ring-2 ring-white transition-colors duration-200 dark:ring-zinc-900",
+            "absolute right-0 bottom-0 size-2.5 rounded-full ring-2 ring-card transition-colors duration-200",
             dot
           )}
         />
@@ -322,7 +322,7 @@ function Identity({
     <span
       className={cn(
         "flex min-w-0",
-        stacked ? "flex-col items-start gap-3" : "items-center gap-2.5"
+        stacked ? "flex-col items-start gap-3" : "items-center gap-3"
       )}
     >
       <motion.span
@@ -341,7 +341,7 @@ function Identity({
       <span className="flex min-w-0 flex-col text-left">
         <motion.span
           className={cn(
-            "relative z-20 block truncate font-medium text-sm text-zinc-900 leading-5 dark:text-zinc-100",
+            "relative z-20 block truncate font-medium text-sm text-foreground leading-5 dark:text-inverse",
             hidden
           )}
           key={shared ? "name-shared" : "name-static"}
@@ -352,7 +352,7 @@ function Identity({
         </motion.span>
         <motion.span
           className={cn(
-            "relative z-20 block truncate text-xs text-zinc-500 leading-4 dark:text-zinc-400",
+            "relative z-20 block truncate text-xs text-muted-foreground leading-4 dark:text-muted-foreground",
             hidden
           )}
           key={shared ? "email-shared" : "email-static"}
@@ -368,7 +368,7 @@ function Identity({
 
 function Separator() {
   return (
-    <hr className="mx-2.5 my-1.5 h-px border-0 bg-zinc-100 dark:bg-zinc-800" />
+    <hr className="mx-3 my-2 h-px border-0 bg-muted dark:bg-foreground" />
   );
 }
 
@@ -477,7 +477,7 @@ function HoldSignOut({
       {/* The fill: an inverted copy of the row, revealed left to right. */}
       <span
         aria-hidden="true"
-        className="absolute inset-0 flex items-center gap-2.5 rounded-[10px] bg-zinc-900 px-2.5 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-900"
+        className="absolute inset-0 flex items-center gap-3 rounded-[10px] bg-foreground px-3 text-inverse dark:bg-muted dark:text-foreground"
         style={{
           clipPath:
             holding || done
@@ -504,9 +504,9 @@ function StatusRow({
   return (
     <fieldset
       aria-label="Status"
-      className="m-0 flex min-w-0 items-center justify-between border-0 py-1 pr-1 pl-2.5"
+      className="m-0 flex min-w-0 items-center justify-between border-0 py-1 pr-1 pl-3"
     >
-      <span className="text-sm text-zinc-500 dark:text-zinc-400">Status</span>
+      <span className="text-sm text-muted-foreground dark:text-muted-foreground">Status</span>
       <span className="flex">
         {STATUSES.map((entry) => {
           const checked = entry.id === status;
@@ -514,7 +514,7 @@ function StatusRow({
             <button
               aria-checked={checked}
               aria-label={entry.name}
-              className="flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs text-zinc-500 outline-none transition-colors duration-100 focus:bg-zinc-100 aria-checked:text-zinc-900 dark:text-zinc-400 dark:aria-checked:text-zinc-100 dark:focus:bg-zinc-800"
+              className="flex items-center gap-2 rounded-lg px-2 py-2 text-xs text-muted-foreground outline-none transition-colors duration-100 focus:bg-muted aria-checked:text-foreground dark:text-muted-foreground dark:aria-checked:text-inverse dark:focus:bg-foreground"
               data-menu-item=""
               data-row="status"
               key={entry.id}
@@ -526,7 +526,7 @@ function StatusRow({
               <span
                 className={cn(
                   "size-2 rounded-full transition-colors duration-200",
-                  checked ? entry.dot : "bg-zinc-300 dark:bg-zinc-600"
+                  checked ? entry.dot : "bg-muted dark:bg-foreground"
                 )}
               />
               {entry.label}
@@ -552,17 +552,17 @@ function ThemeRow({
   return (
     <fieldset
       aria-label="Theme"
-      className="m-0 flex min-w-0 items-center justify-between border-0 py-1 pr-1 pl-2.5"
+      className="m-0 flex min-w-0 items-center justify-between border-0 py-1 pr-1 pl-3"
     >
-      <span className="text-sm text-zinc-500 dark:text-zinc-400">Theme</span>
-      <span className="flex rounded-[10px] bg-zinc-100 p-0.5 dark:bg-zinc-800">
+      <span className="text-sm text-muted-foreground dark:text-muted-foreground">Theme</span>
+      <span className="flex rounded-[10px] bg-muted p-1 dark:bg-foreground">
         {THEMES.map(({ id, label, Icon }) => {
           const checked = id === theme;
           return (
             <button
               aria-checked={checked}
               aria-label={label}
-              className="relative grid h-7 w-9 place-items-center rounded-lg text-zinc-500 outline-none transition-colors duration-150 hover:text-zinc-800 focus-visible:ring-2 focus-visible:ring-zinc-400 aria-checked:text-zinc-900 dark:text-zinc-400 dark:aria-checked:text-zinc-50 dark:hover:text-zinc-200"
+              className="relative grid h-7 w-9 place-items-center rounded-lg text-muted-foreground outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-checked:text-foreground dark:text-muted-foreground dark:aria-checked:text-inverse dark:hover:text-muted-foreground"
               data-menu-item=""
               data-row="theme"
               key={id}
@@ -573,7 +573,7 @@ function ThemeRow({
             >
               {checked ? (
                 <motion.span
-                  className="absolute inset-0 rounded-lg bg-white shadow-[0_1px_2px_rgb(0_0_0/0.08)] dark:bg-zinc-700"
+                  className="absolute inset-0 rounded-lg bg-card shadow-sm dark:bg-foreground"
                   layoutId={`${uid}-theme`}
                   transition={reduced ? INSTANT : INDICATOR_SPRING}
                 />
@@ -598,10 +598,10 @@ function LinkItem({
 }) {
   const inner = (
     <>
-      <span className="text-zinc-400 dark:text-zinc-500">{item.icon}</span>
+      <span className="text-muted-foreground dark:text-muted-foreground">{item.icon}</span>
       <span className="flex-1">{item.label}</span>
       {item.value ? (
-        <span className="text-xs text-zinc-400 dark:text-zinc-500">
+        <span className="text-xs text-muted-foreground dark:text-muted-foreground">
           {item.value}
         </span>
       ) : null}
@@ -950,8 +950,8 @@ export default function ProfileDropdown({
         aria-haspopup="menu"
         className={
           compact
-            ? "grid size-11 place-items-center rounded-full border border-zinc-200 bg-white p-0 text-left outline-none transition-colors duration-150 hover:border-zinc-300 hover:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-zinc-400"
-            : "flex w-60 items-center gap-2.5 rounded-2xl border border-zinc-200 bg-white p-2 pr-3 text-left outline-none transition-colors duration-150 hover:border-zinc-300 hover:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:border-zinc-800 dark:bg-zinc-900 dark:focus-visible:ring-zinc-500 dark:focus-visible:ring-offset-zinc-950 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/60"
+            ? "grid size-11 place-items-center rounded-full border border-border bg-card p-0 text-left outline-none transition-colors duration-150 hover:border-border hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+            : "flex w-60 items-center gap-3 rounded-2xl border border-border bg-card p-2 pr-3 text-left outline-none transition-colors duration-150 hover:border-border hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-border dark:bg-foreground dark:focus-visible:ring-ring dark:focus-visible:ring-offset-background dark:hover:border-border dark:hover:bg-foreground/60"
         }
         onClick={(event) => {
           const via = viaOf(event);
@@ -969,7 +969,7 @@ export default function ProfileDropdown({
         {compact ? (
           <Avatar
             account={account}
-            className="size-9 bg-[#163300] text-[#9fe870]"
+            className="size-9 bg-foreground text-primary"
             tone={tone}
           />
         ) : (
@@ -989,7 +989,7 @@ export default function ProfileDropdown({
           <ChevronsUpDown
             aria-hidden="true"
             className={cn(
-              "size-4 shrink-0 text-zinc-400 transition-opacity duration-150 dark:text-zinc-500",
+              "size-4 shrink-0 text-muted-foreground transition-opacity duration-150 dark:text-muted-foreground",
               phase !== "closed" && "opacity-0"
             )}
           />
@@ -1004,14 +1004,14 @@ export default function ProfileDropdown({
         >
           <div
             aria-hidden="true"
-            className="absolute inset-0 [filter:drop-shadow(0_12px_24px_rgb(0_0_0/0.08))_drop-shadow(0_2px_4px_rgb(0_0_0/0.04))] dark:[filter:drop-shadow(0_12px_28px_rgb(0_0_0/0.5))]"
+            className="absolute inset-0 shadow-sm"
           >
             <motion.div
-              className="absolute inset-0 bg-zinc-200 dark:bg-zinc-800"
+              className="absolute inset-0 bg-muted dark:bg-foreground"
               style={{ clipPath: outerClip }}
             />
             <motion.div
-              className="absolute inset-0 bg-white dark:bg-zinc-900"
+              className="absolute inset-0 bg-card dark:bg-foreground"
               style={{ clipPath: innerClip }}
             />
           </div>
@@ -1027,14 +1027,14 @@ export default function ProfileDropdown({
             >
               <div
                 className={cn(
-                  "shrink-0 p-1.5 transition-opacity duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                  "shrink-0 p-2 transition-opacity duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]",
                   page !== "main" && "opacity-0"
                 )}
                 inert={page !== "main"}
                 ref={mainRef}
                 style={{ width: PANEL_W }}
               >
-                <div className="flex items-start justify-between px-2.5 pt-2.5 pb-3">
+                <div className="flex items-start justify-between px-3 pt-3 pb-3">
                   <Identity
                     account={account}
                     shared={sharedInPanel}
@@ -1046,7 +1046,7 @@ export default function ProfileDropdown({
                   />
                   {account.plan ? (
                     <motion.span
-                      className="shrink-0 pt-0.5 text-xs text-zinc-400 dark:text-zinc-500"
+                      className="shrink-0 pt-1 text-xs text-muted-foreground dark:text-muted-foreground"
                       style={{ opacity: bodyOpacity }}
                     >
                       {account.plan}
@@ -1094,18 +1094,18 @@ export default function ProfileDropdown({
                       tabIndex={-1}
                       type="button"
                     >
-                      <span className="flex -space-x-1.5">
+                      <span className="flex -space-x-2">
                         {others.slice(0, 2).map((entry) => (
                           <Avatar
                             account={entry}
-                            className="size-5 text-[7px] tracking-normal ring-2 ring-white dark:ring-zinc-900"
+                            className="size-5 text-[7px] tracking-normal ring-2 ring-card"
                             key={entry.id}
                             tone={accounts.indexOf(entry)}
                           />
                         ))}
                       </span>
                       <span className="flex-1">Switch account</span>
-                      <ChevronRight className="size-4 text-zinc-400 dark:text-zinc-500" />
+                      <ChevronRight className="size-4 text-muted-foreground dark:text-muted-foreground" />
                     </button>
                   ) : null}
                   <Separator />
@@ -1125,7 +1125,7 @@ export default function ProfileDropdown({
 
               <div
                 className={cn(
-                  "shrink-0 p-1.5 transition-opacity duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                  "shrink-0 p-2 transition-opacity duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]",
                   page !== "accounts" && "opacity-0"
                 )}
                 hidden={accounts.length < 2}
@@ -1141,7 +1141,7 @@ export default function ProfileDropdown({
                   tabIndex={-1}
                 >
                   <button
-                    className={cn(ITEM_CLASS, "gap-1.5 pl-1.5 font-medium")}
+                    className={cn(ITEM_CLASS, "gap-2 pl-2 font-medium")}
                     data-menu-item=""
                     data-row="back"
                     onClick={() => goTo("main")}
@@ -1149,7 +1149,7 @@ export default function ProfileDropdown({
                     tabIndex={-1}
                     type="button"
                   >
-                    <ChevronLeft className="size-4 text-zinc-400 dark:text-zinc-500" />
+                    <ChevronLeft className="size-4 text-muted-foreground dark:text-muted-foreground" />
                     <span className="sr-only">Back to </span>
                     Switch account
                   </button>
@@ -1181,15 +1181,15 @@ export default function ProfileDropdown({
                           tone={index}
                         />
                         <span className="flex min-w-0 flex-1 flex-col">
-                          <span className="truncate text-zinc-900 dark:text-zinc-100">
+                          <span className="truncate text-foreground dark:text-inverse">
                             {entry.name}
                           </span>
-                          <span className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+                          <span className="truncate text-xs text-muted-foreground dark:text-muted-foreground">
                             {entry.email}
                           </span>
                         </span>
                         {checked ? (
-                          <Check className="size-4 text-zinc-900 dark:text-zinc-100" />
+                          <Check className="size-4 text-foreground dark:text-inverse" />
                         ) : null}
                       </button>
                     );
@@ -1204,7 +1204,7 @@ export default function ProfileDropdown({
                     tabIndex={-1}
                     type="button"
                   >
-                    <span className="grid size-7 place-items-center rounded-full border border-zinc-300 border-dashed text-zinc-400 dark:border-zinc-700 dark:text-zinc-500">
+                    <span className="grid size-7 place-items-center rounded-full border border-border border-dashed text-muted-foreground dark:border-border dark:text-muted-foreground">
                       <Plus className="size-3.5" />
                     </span>
                     Add account

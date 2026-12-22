@@ -69,11 +69,11 @@ const DEMO_CHECKS: AlertCheck[] = [
 type Phase = "failed" | "retrying" | "passed" | "deploying" | "deployed";
 
 const ICON_TONE: Record<Phase, string> = {
-  failed: "bg-rose-500",
-  retrying: "bg-sky-500",
-  passed: "bg-emerald-500",
-  deploying: "bg-emerald-500",
-  deployed: "bg-emerald-500",
+  failed: "bg-destructive",
+  retrying: "bg-muted-foreground",
+  passed: "bg-success",
+  deploying: "bg-success",
+  deployed: "bg-success",
 };
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
@@ -196,7 +196,7 @@ export default function InlineAlert({
           {visible ? (
             <motion.div
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              className="relative overflow-hidden rounded-2xl text-zinc-900 dark:text-zinc-50"
+              className="relative overflow-hidden rounded-2xl text-foreground dark:text-inverse"
               exit={{
                 opacity: 0,
                 y: -4,
@@ -210,12 +210,12 @@ export default function InlineAlert({
             >
               <div
                 aria-hidden="true"
-                className="absolute inset-0 rounded-2xl border border-rose-200 bg-rose-50 dark:border-rose-900/60 dark:bg-rose-950/40"
+                className="absolute inset-0 rounded-2xl border border-destructive/30 bg-destructive/10 dark:border-destructive/40 dark:bg-destructive/20"
               />
               <motion.div
                 animate={{ clipPath: `inset(0% ${(1 - green) * 100}% 0% 0%)` }}
                 aria-hidden="true"
-                className="absolute inset-0 rounded-2xl border border-emerald-200 bg-emerald-50 dark:border-emerald-900/60 dark:bg-emerald-950/40"
+                className="absolute inset-0 rounded-2xl border border-success/30 bg-success/10 dark:border-success/40 dark:bg-success/20"
                 initial={false}
                 transition={{ duration: 0.6, ease: EASE_OUT }}
               />
@@ -223,7 +223,7 @@ export default function InlineAlert({
               <div className="relative flex gap-3 p-4">
                 <span
                   className={cn(
-                    "relative flex size-7 shrink-0 items-center justify-center rounded-full text-white transition-colors duration-300",
+                    "relative flex size-7 shrink-0 items-center justify-center rounded-full text-inverse transition-colors duration-300",
                     ICON_TONE[phase]
                   )}
                 >
@@ -240,7 +240,7 @@ export default function InlineAlert({
                   </AnimatePresence>
                 </span>
 
-                <div className="min-w-0 flex-1 pt-0.5">
+                <div className="min-w-0 flex-1 pt-1">
                   <div className="flex items-start justify-between gap-3">
                     <div aria-live="polite" className="relative min-w-0">
                       <AnimatePresence initial={false} mode="popLayout">
@@ -254,7 +254,7 @@ export default function InlineAlert({
                           <p className="font-semibold text-[14.5px] leading-5">
                             {title}
                           </p>
-                          <p className="mt-0.5 text-[13px] text-zinc-600 tabular-nums dark:text-zinc-400">
+                          <p className="mt-1 text-[13px] text-muted-foreground tabular-nums dark:text-muted-foreground">
                             {message}
                           </p>
                         </motion.div>
@@ -262,7 +262,7 @@ export default function InlineAlert({
                     </div>
                     <button
                       aria-label="Dismiss"
-                      className="-mt-1 -mr-1 flex size-7 shrink-0 items-center justify-center rounded-full text-zinc-500 outline-hidden transition-colors duration-150 hover:bg-black/5 hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-400/50 active:bg-black/10 dark:text-zinc-400 dark:active:bg-white/20 dark:hover:bg-white/10 dark:hover:text-zinc-100"
+                      className="-mt-1 -mr-1 flex size-7 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-hidden transition-colors duration-150 hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 active:bg-foreground/10 dark:text-muted-foreground dark:active:bg-card/20 dark:hover:bg-card/10 dark:hover:text-inverse"
                       onClick={() => setVisible(false)}
                       type="button"
                     >
@@ -351,7 +351,7 @@ export default function InlineAlert({
                   <motion.span
                     animate={{ scaleX: 1 }}
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-emerald-500"
+                    className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-success"
                     exit={{ opacity: 0, transition: { duration: 0.3 } }}
                     initial={{ scaleX: 0 }}
                     transition={{
@@ -365,7 +365,7 @@ export default function InlineAlert({
           ) : (
             <motion.button
               animate={{ opacity: 1 }}
-              className="h-10 w-full rounded-2xl border border-zinc-300 border-dashed text-[13px] text-zinc-500 outline-hidden transition-colors duration-150 hover:text-zinc-800 focus-visible:ring-2 focus-visible:ring-zinc-400/50 dark:border-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-100"
+              className="h-10 w-full rounded-2xl border border-border border-dashed text-[13px] text-muted-foreground outline-hidden transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 dark:border-border dark:text-muted-foreground dark:hover:text-inverse"
               initial={{ opacity: 0 }}
               key="restore"
               onClick={reset}
@@ -413,8 +413,8 @@ function CheckRow({
     status = labels?.passed ?? "Passed";
   }
   return (
-    <li className="flex items-start gap-2.5 pt-2.5 first:pt-3">
-      <span className="relative mt-0.5 flex size-4 shrink-0 items-center justify-center">
+    <li className="flex items-start gap-3 pt-3 first:pt-3">
+      <span className="relative mt-1 flex size-4 shrink-0 items-center justify-center">
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span
             animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
@@ -431,7 +431,7 @@ function CheckRow({
       <span className="min-w-0 flex-1 text-[13px]">
         <span className="flex items-center justify-between gap-2">
           <span className="font-medium">{check.name}</span>
-          <span className="relative text-[12px] text-zinc-500 dark:text-zinc-400">
+          <span className="relative text-[12px] text-muted-foreground dark:text-muted-foreground">
             <AnimatePresence initial={false} mode="popLayout">
               <motion.span
                 animate={{ opacity: 1, y: 0 }}
@@ -463,7 +463,7 @@ function CheckRow({
             >
               <span
                 className={cn(
-                  "block font-mono text-[11.5px] text-zinc-600 transition-opacity duration-200 dark:text-zinc-400",
+                  "block font-mono text-[11.5px] text-muted-foreground transition-opacity duration-200 dark:text-muted-foreground",
                   running && "opacity-50"
                 )}
               >
@@ -482,7 +482,7 @@ function CheckGlyph({ status }: { status: string }) {
     return (
       <LoaderCircle
         aria-hidden="true"
-        className="size-4 animate-spin text-sky-500"
+        className="size-4 animate-spin text-muted-foreground"
       />
     );
   }
@@ -490,7 +490,7 @@ function CheckGlyph({ status }: { status: string }) {
     return (
       <svg
         aria-hidden="true"
-        className="size-4 text-emerald-500"
+        className="size-4 text-success"
         fill="none"
         viewBox="0 0 16 16"
       >
@@ -511,7 +511,7 @@ function CheckGlyph({ status }: { status: string }) {
   return (
     <svg
       aria-hidden="true"
-      className="size-4 text-rose-500"
+      className="size-4 text-destructive"
       fill="none"
       viewBox="0 0 16 16"
     >
@@ -541,10 +541,10 @@ function AlertButton({
     <button
       aria-expanded={ariaExpanded}
       className={cn(
-        "flex h-8 items-center gap-1.5 rounded-full px-3 font-medium text-[12.5px] outline-hidden transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-zinc-400/50",
+        "flex h-8 items-center gap-2 rounded-full px-3 font-medium text-[12.5px] outline-hidden transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring/50",
         primary
-          ? "bg-zinc-900 text-white hover:bg-zinc-800 active:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:active:bg-zinc-300 dark:hover:bg-zinc-200"
-          : "bg-black/5 hover:bg-black/10 active:bg-black/15 dark:bg-white/10 dark:active:bg-white/20 dark:hover:bg-white/15"
+          ? "bg-foreground text-inverse hover:bg-foreground active:bg-foreground dark:bg-card dark:text-foreground dark:active:bg-muted dark:hover:bg-muted"
+          : "bg-foreground/5 hover:bg-foreground/10 active:bg-foreground/15 dark:bg-card/10 dark:active:bg-card/20 dark:hover:bg-card/15"
       )}
       onClick={onClick}
       type="button"

@@ -53,7 +53,7 @@ export function FluidMenu({
         {items.map((item, index) => (
           <motion.span
             key={item.id}
-            className="absolute right-24 bottom-2 whitespace-nowrap rounded-xl border border-[#e6e4dd] bg-white px-2.5 py-1 text-sm text-[#163300] shadow-[0_8px_20px_rgba(20,26,20,0.08)]"
+            className="absolute right-24 bottom-2 whitespace-nowrap rounded-xl border border-border bg-card px-3 py-1 text-sm text-foreground shadow-sm"
             initial={false}
             animate={{
               y: open ? -((index + 1) * STEP) : 0,
@@ -68,7 +68,7 @@ export function FluidMenu({
         <div className="absolute inset-0 overflow-visible" style={{ filter: `url(#${filterId})` }}>
           <button
             type="button"
-            className="pointer-events-auto absolute right-0 bottom-0 grid h-14 w-14 place-items-center rounded-full bg-[#163300] text-white"
+            className="pointer-events-auto absolute right-0 bottom-0 grid h-14 w-14 place-items-center rounded-full bg-foreground text-inverse"
             aria-expanded={open}
             aria-label={open ? closeLabel : openLabel}
             onClick={() => setOpen((value) => !value)}
@@ -92,7 +92,7 @@ export function FluidMenu({
               type="button"
               aria-label={item.label}
               aria-current={item.current ? "page" : undefined}
-              className={`absolute right-0 bottom-0 grid h-14 w-14 place-items-center rounded-full bg-[#163300] text-white ${open ? "pointer-events-auto" : "pointer-events-none"}`}
+              className={`absolute right-0 bottom-0 grid h-14 w-14 place-items-center rounded-full bg-foreground text-inverse ${open ? "pointer-events-auto" : "pointer-events-none"}`}
               style={{ zIndex: 10 - index }}
               initial={false}
               animate={{

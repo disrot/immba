@@ -412,8 +412,8 @@ class GridEngine {
 /* -------------------------------------------------------------------------- */
 
 const VALUE =
-  "font-semibold text-zinc-900 tabular-nums tracking-tight dark:text-zinc-50";
-const MUTED = "text-zinc-500 dark:text-zinc-400";
+  "font-semibold text-foreground tabular-nums tracking-tight dark:text-inverse";
+const MUTED = "text-muted-foreground dark:text-muted-foreground";
 const ACCENT_TEXT = "font-medium text-(--wg-accent)";
 
 const REVENUE_SERIES = [
@@ -481,14 +481,14 @@ function RevenueWidget({ size }: { size: WidgetSize }) {
         {head}
         <Sparkline />
       </div>
-      <dl className="flex flex-col justify-end gap-1.5 text-xs">
+      <dl className="flex flex-col justify-end gap-2 text-xs">
         {REVENUE_ROWS.map(([label, value]) => (
           <div
-            className="flex items-baseline justify-between border-zinc-100 border-b pb-1.5 last:border-0 last:pb-0 dark:border-zinc-800"
+            className="flex items-baseline justify-between border-border border-b pb-2 last:border-0 last:pb-0 dark:border-border"
             key={label}
           >
             <dt className={MUTED}>{label}</dt>
-            <dd className="font-medium text-zinc-800 tabular-nums dark:text-zinc-200">
+            <dd className="font-medium text-foreground tabular-nums dark:text-muted-foreground">
               {value}
             </dd>
           </div>
@@ -523,7 +523,7 @@ function Bars({
               "flex-1 rounded-[3px]",
               i === values.length - 1
                 ? "bg-(--wg-accent)"
-                : "bg-zinc-200 dark:bg-zinc-800"
+                : "bg-muted dark:bg-foreground"
             )}
             key={keys[i]}
             style={{ height: `${Math.round((v / max) * 100)}%` }}
@@ -591,21 +591,21 @@ function TimelineWidget({ size }: { size: WidgetSize }) {
     <ol className="flex h-full flex-col justify-end">
       {EVENTS.slice(0, count).map((event, i) => (
         <li className="relative flex gap-3 pb-2 last:pb-0" key={event.text}>
-          <span className="relative flex w-2 shrink-0 justify-center pt-1.5">
+          <span className="relative flex w-2 shrink-0 justify-center pt-2">
             <span
               className={cn(
                 "size-2 rounded-full",
                 i === 0
                   ? "bg-(--wg-accent)"
-                  : "border border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-900"
+                  : "border border-border bg-card dark:border-border dark:bg-foreground"
               )}
             />
             {i < count - 1 ? (
-              <span className="absolute top-4 bottom-[-6px] w-px bg-zinc-200 dark:bg-zinc-800" />
+              <span className="absolute top-4 bottom-[-6px] w-px bg-muted dark:bg-foreground" />
             ) : null}
           </span>
           <span className="min-w-0 flex-1 text-xs leading-5">
-            <span className="block truncate text-zinc-800 dark:text-zinc-200">
+            <span className="block truncate text-foreground dark:text-muted-foreground">
               {event.text}
             </span>
             {size === "s" ? (
@@ -640,8 +640,8 @@ function Check({ done }: { done: boolean }) {
       className={cn(
         "flex size-3.5 shrink-0 items-center justify-center rounded-[4px] border",
         done
-          ? "border-(--wg-accent) bg-(--wg-accent) text-white dark:text-zinc-950"
-          : "border-zinc-300 dark:border-zinc-600"
+          ? "border-(--wg-accent) bg-(--wg-accent) text-inverse dark:text-foreground"
+          : "border-border dark:border-border"
       )}
     >
       {done ? (
@@ -668,13 +668,13 @@ function NotesWidget({ size }: { size: WidgetSize }) {
   if (size === "s") {
     return (
       <div className="flex h-full flex-col justify-end gap-2">
-        <p className="font-medium text-sm text-zinc-900 dark:text-zinc-100">
+        <p className="font-medium text-sm text-foreground dark:text-inverse">
           Q4 planning
         </p>
         <p className={cn(MUTED, "text-xs")}>
           {NOTES_DONE} of {NOTES.length} done
         </p>
-        <div className="h-1 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+        <div className="h-1 overflow-hidden rounded-full bg-muted dark:bg-foreground">
           <div
             className="h-full rounded-full bg-(--wg-accent)"
             style={{ width: `${(NOTES_DONE / NOTES.length) * 100}%` }}
@@ -698,8 +698,8 @@ function NotesWidget({ size }: { size: WidgetSize }) {
             className={cn(
               "truncate",
               note.done
-                ? "text-zinc-400 line-through dark:text-zinc-500"
-                : "text-zinc-800 dark:text-zinc-200"
+                ? "text-muted-foreground line-through dark:text-muted-foreground"
+                : "text-foreground dark:text-muted-foreground"
             )}
           >
             {note.text}
@@ -726,14 +726,14 @@ function UptimeWidget({ size }: { size: WidgetSize }) {
       {size === "s" ? (
         <p className={cn(MUTED, "text-xs")}>All systems normal</p>
       ) : (
-        <div className="flex h-7 gap-[3px]">
+        <div className="flex h-7 gap-1">
           {TICK_KEYS.slice(0, ticks).map((key, i) => (
             <span
               className={cn(
                 "flex-1 rounded-[2px]",
                 i === ticks - UPTIME_INCIDENT_AGO
                   ? "bg-(--wg-accent)"
-                  : "bg-zinc-200 dark:bg-zinc-800"
+                  : "bg-muted dark:bg-foreground"
               )}
               key={key}
             />
@@ -752,8 +752,8 @@ function UptimeWidget({ size }: { size: WidgetSize }) {
 
 const STORAGE = [
   { label: "Media", gb: 182, tone: "bg-(--wg-accent)" },
-  { label: "Documents", gb: 96, tone: "bg-zinc-500 dark:bg-zinc-400" },
-  { label: "Backups", gb: 64, tone: "bg-zinc-300 dark:bg-zinc-600" },
+  { label: "Documents", gb: 96, tone: "bg-muted dark:bg-muted" },
+  { label: "Backups", gb: 64, tone: "bg-muted dark:bg-foreground" },
 ] as const;
 const STORAGE_TOTAL = 500;
 const STORAGE_USED = STORAGE.reduce((sum, s) => sum + s.gb, 0);
@@ -764,12 +764,12 @@ function StorageWidget({ size }: { size: WidgetSize }) {
       ? [{ label: "Used", gb: STORAGE_USED, tone: "bg-(--wg-accent)" }]
       : STORAGE;
   return (
-    <div className="flex h-full flex-col justify-end gap-2.5">
-      <p className="flex items-baseline gap-1.5">
+    <div className="flex h-full flex-col justify-end gap-3">
+      <p className="flex items-baseline gap-2">
         <span className={cn(VALUE, "text-2xl")}>{STORAGE_USED} GB</span>
         <span className={cn(MUTED, "text-xs")}>of {STORAGE_TOTAL}</span>
       </p>
-      <div className="flex h-1.5 gap-px overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+      <div className="flex h-1.5 gap-1 overflow-hidden rounded-full bg-muted dark:bg-foreground">
         {segments.map((s) => (
           <span
             className={cn("h-full", s.tone)}
@@ -781,11 +781,11 @@ function StorageWidget({ size }: { size: WidgetSize }) {
       {size === "s" ? null : (
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
           {STORAGE.map((s) => (
-            <li className="flex items-center gap-1.5" key={s.label}>
+            <li className="flex items-center gap-2" key={s.label}>
               <span className={cn("size-2 rounded-full", s.tone)} />
               <span className={MUTED}>{s.label}</span>
               {size === "l" ? (
-                <span className="text-zinc-800 tabular-nums dark:text-zinc-200">
+                <span className="text-foreground tabular-nums dark:text-muted-foreground">
                   {s.gb} GB
                 </span>
               ) : null}
@@ -928,17 +928,17 @@ function WidgetCell({
       style={{ "--span": span, "--span-n": narrowSpan(span) } as CSSProperties}
     >
       {/* Surface: scaled by the engine while a resize settles. */}
-      <div className="pointer-events-none absolute inset-0 origin-top-left rounded-2xl border border-zinc-200 bg-white transition-colors duration-200 group-data-lifted/cell:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:group-data-lifted/cell:border-zinc-700">
+      <div className="pointer-events-none absolute inset-0 origin-top-left rounded-2xl border border-border bg-card transition-colors duration-200 group-data-lifted/cell:border-border dark:border-border dark:bg-foreground dark:group-data-lifted/cell:border-border">
         {/* Lift shadow, faded in by the engine. */}
-        <div className="absolute inset-0 rounded-2xl opacity-0 shadow-[0_24px_48px_-16px_rgb(0_0_0/0.22),0_8px_16px_-8px_rgb(0_0_0/0.12)] dark:shadow-[0_24px_48px_-12px_rgb(0_0_0/0.7),0_8px_16px_-8px_rgb(0_0_0/0.5)]" />
+        <div className="absolute inset-0 rounded-2xl opacity-0 shadow-sm" />
       </div>
 
       <div className="relative flex h-full flex-col p-4 pt-3">
         <div className="mb-2 flex h-7 shrink-0 items-center gap-2">
-          <span aria-hidden className="text-zinc-400 dark:text-zinc-500">
+          <span aria-hidden className="text-muted-foreground dark:text-muted-foreground">
             {item.icon}
           </span>
-          <span className="truncate font-medium text-[13px] text-zinc-600 dark:text-zinc-400">
+          <span className="truncate font-medium text-[13px] text-muted-foreground dark:text-muted-foreground">
             {item.title}
           </span>
           <button
@@ -946,11 +946,11 @@ function WidgetCell({
             aria-label={`Move ${item.title} (${SIZE_LABEL[size]})`}
             aria-pressed={lifted}
             className={cn(
-              "-mr-2 ml-auto flex size-7 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-zinc-400 outline-none",
-              "transition-colors duration-150 hover:bg-zinc-100 hover:text-zinc-700 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-200",
+              "-mr-2 ml-auto flex size-7 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-muted-foreground outline-none",
+              "transition-colors duration-150 hover:bg-muted hover:text-foreground dark:text-muted-foreground dark:hover:bg-foreground dark:hover:text-muted-foreground",
               "focus-visible:ring-(--wg-accent) focus-visible:ring-2",
               lifted &&
-                "cursor-grabbing bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
+                "cursor-grabbing bg-muted text-foreground dark:bg-foreground dark:text-muted-foreground"
             )}
             data-no-press
             onBlur={onGripBlur}
@@ -982,9 +982,9 @@ function WidgetCell({
       <button
         aria-label={`Resize ${item.title}, ${shownSpan} of ${columns} columns`}
         className={cn(
-          "absolute right-0 bottom-0 flex size-7 cursor-ew-resize touch-none items-end justify-end rounded-br-2xl p-1.5 text-zinc-400 outline-none dark:text-zinc-500",
+          "absolute right-0 bottom-0 flex size-7 cursor-ew-resize touch-none items-end justify-end rounded-br-2xl p-2 text-muted-foreground outline-none dark:text-muted-foreground",
           "opacity-0 transition-opacity duration-150 focus-visible:opacity-100 group-hover/cell:opacity-100 [@media(hover:none)]:opacity-70",
-          "hover:text-zinc-700 focus-visible:text-(--wg-accent) dark:hover:text-zinc-200"
+          "hover:text-foreground focus-visible:text-(--wg-accent) dark:hover:text-muted-foreground"
         )}
         data-no-press
         onKeyDown={onResizeKeyDown}
@@ -1738,7 +1738,7 @@ export default function WidgetGrid({
   return (
     <div
       className={cn(
-        "@container/wg w-full max-w-4xl [--wg-accent:var(--color-blue-600)] dark:[--wg-accent:var(--color-blue-400)]",
+        "@container/wg w-full max-w-4xl [--wg-accent:var(--color-success)] dark:[--wg-accent:var(--color-success)]",
         className
       )}
       ref={wrapRef}
@@ -1751,7 +1751,7 @@ export default function WidgetGrid({
         {slotDots.length > 0 && (
           <svg
             aria-hidden="true"
-            className="pointer-events-none absolute overflow-visible text-zinc-400 dark:text-zinc-600"
+            className="pointer-events-none absolute overflow-visible text-muted-foreground dark:text-muted-foreground"
             style={{
               top: -GAP / 2,
               left: -GAP / 2,

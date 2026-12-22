@@ -379,7 +379,7 @@ export default function TypewriterTitle({
   return (
     <Component
       className={cn(
-        "@container flex w-full items-center justify-center font-mono text-black tracking-tight dark:text-white",
+        "@container flex w-full items-center justify-center font-mono text-foreground tracking-tight dark:text-inverse",
         className
       )}
     >
@@ -418,7 +418,7 @@ export default function TypewriterTitle({
           {kept}
           <Caret caretRef={caretRef} />
           {selected && (
-            <span className="rounded-[0.08em] bg-sky-500/25 dark:bg-sky-400/30">
+            <span className="rounded-[0.08em] bg-foreground/15 dark:bg-foreground/20">
               {selected}
             </span>
           )}

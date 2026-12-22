@@ -353,28 +353,28 @@ export default function PromiseToast({ className }: PromiseToastProps) {
   return (
     <div
       className={cn(
-        "relative w-full max-w-sm overflow-hidden rounded-[28px] border border-zinc-200 bg-white text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100",
+        "relative w-full max-w-sm overflow-hidden rounded-[28px] border border-border bg-card text-foreground dark:border-border dark:bg-background dark:text-inverse",
         className
       )}
     >
       <div className="p-5">
-        <p className="text-[13px] text-zinc-500 dark:text-zinc-400">
+        <p className="text-[13px] text-muted-foreground dark:text-muted-foreground">
           Run a task
         </p>
         <div className="mt-3 flex flex-col gap-2">
           {DEMO_TASKS.map((task) => (
             <button
-              className="flex h-11 items-center gap-3 rounded-2xl bg-zinc-100 px-3.5 text-left text-[14px] outline-hidden transition-colors duration-150 hover:bg-zinc-200 focus-visible:ring-2 focus-visible:ring-zinc-400/50 active:bg-zinc-300 dark:bg-zinc-900 dark:active:bg-zinc-700 dark:hover:bg-zinc-800"
+              className="flex h-11 items-center gap-3 rounded-2xl bg-muted px-4 text-left text-[14px] outline-hidden transition-colors duration-150 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 active:bg-muted dark:bg-foreground dark:active:bg-foreground dark:hover:bg-foreground"
               key={task.label}
               onClick={() => task.run(toaster)}
               type="button"
             >
-              <span className="text-zinc-500 dark:text-zinc-400">
+              <span className="text-muted-foreground dark:text-muted-foreground">
                 {task.icon}
               </span>
               {task.label}
               {task.note ? (
-                <span className="ml-auto text-[12px] text-zinc-400 dark:text-zinc-500">
+                <span className="ml-auto text-[12px] text-muted-foreground dark:text-muted-foreground">
                   {task.note}
                 </span>
               ) : null}
@@ -388,7 +388,7 @@ export default function PromiseToast({ className }: PromiseToastProps) {
           {toaster.toasts.length === 0 && (
             <motion.p
               animate={{ opacity: 1 }}
-              className="pointer-events-none absolute inset-x-0 bottom-6 text-center text-[12.5px] text-zinc-400 dark:text-zinc-500"
+              className="pointer-events-none absolute inset-x-0 bottom-6 text-center text-[12.5px] text-muted-foreground dark:text-muted-foreground"
               exit={{ opacity: 0, transition: { duration: 0.1 } }}
               initial={{ opacity: 0 }}
               transition={{ duration: 0.3, delay: 0.2 }}
@@ -509,7 +509,7 @@ function ToastItem({
       transition={STACK}
     >
       <motion.div
-        className="group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-zinc-200 bg-white px-3 shadow-[0_6px_20px_rgba(0,0,0,0.08)] dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-[0_6px_20px_rgba(0,0,0,0.4)]"
+        className="group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-border bg-card px-3 shadow-sm dark:border-border dark:bg-foreground"
         style={{ height: TOAST_H, opacity: fade }}
       >
         {/* Toasts behind the front one stay quiet until the stack fans out. */}
@@ -532,7 +532,7 @@ function ToastItem({
                 <p className="truncate font-medium text-[14px]">
                   {toast.title}
                 </p>
-                <p className="truncate text-[12.5px] text-zinc-500 tabular-nums dark:text-zinc-400">
+                <p className="truncate text-[12.5px] text-muted-foreground tabular-nums dark:text-muted-foreground">
                   {counted && count ? (
                     <Counted count={count} work={work} />
                   ) : (
@@ -553,18 +553,18 @@ function ToastItem({
               <ActionButton key="undo" onClick={onUndo}>
                 <svg
                   aria-hidden="true"
-                  className="-ml-0.5 size-4 -rotate-90"
+                  className="-ml-1 size-4 -rotate-90"
                   viewBox="0 0 16 16"
                 >
                   <circle
-                    className="fill-none stroke-zinc-300 dark:stroke-zinc-600"
+                    className="fill-none stroke-border dark:stroke-muted-foreground"
                     cx={8}
                     cy={8}
                     r={6}
                     strokeWidth={2}
                   />
                   <motion.circle
-                    className="fill-none stroke-zinc-900 dark:stroke-zinc-100"
+                    className="fill-none stroke-foreground dark:stroke-inverse"
                     cx={8}
                     cy={8}
                     r={6}
@@ -579,7 +579,7 @@ function ToastItem({
           </AnimatePresence>
           <button
             aria-label="Dismiss"
-            className="flex size-7 shrink-0 items-center justify-center rounded-full text-zinc-400 outline-hidden transition-[opacity,color] duration-150 hover:text-zinc-700 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-zinc-400/50 dark:hover:text-zinc-200 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
+            className="flex size-7 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-hidden transition-[opacity,color] duration-150 hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/50 dark:hover:text-muted-foreground [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
             onClick={onDismiss}
             type="button"
           >
@@ -592,7 +592,7 @@ function ToastItem({
           {counted && (
             <motion.span
               aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-zinc-900 dark:bg-zinc-100"
+              className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-foreground dark:bg-muted"
               exit={{ opacity: 0, transition: { duration: 0.3 } }}
               style={{ scaleX: work }}
             />
@@ -628,7 +628,7 @@ function ActionButton({
   return (
     <motion.button
       animate={{ opacity: 1, filter: "blur(0px)" }}
-      className="flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-zinc-100 px-3 font-medium text-[12.5px] outline-hidden transition-colors duration-150 hover:bg-zinc-200 focus-visible:ring-2 focus-visible:ring-zinc-400/50 active:bg-zinc-300 dark:bg-zinc-800 dark:active:bg-zinc-600 dark:hover:bg-zinc-700"
+      className="flex h-8 shrink-0 items-center gap-2 rounded-full bg-muted px-3 font-medium text-[12.5px] outline-hidden transition-colors duration-150 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 active:bg-muted dark:bg-foreground dark:active:bg-foreground dark:hover:bg-foreground"
       exit={{ opacity: 0, filter: "blur(2px)", transition: { duration: 0.12 } }}
       initial={{ opacity: 0, filter: "blur(2px)" }}
       onClick={onClick}
@@ -641,9 +641,9 @@ function ActionButton({
 }
 
 const ICON_TONE: Record<Status, string> = {
-  loading: "text-zinc-400 dark:text-zinc-500",
-  success: "text-emerald-500",
-  error: "text-rose-500",
+  loading: "text-muted-foreground dark:text-muted-foreground",
+  success: "text-success",
+  error: "text-destructive",
 };
 
 /** One ring: it spins while working, closes when done, then draws the mark. */

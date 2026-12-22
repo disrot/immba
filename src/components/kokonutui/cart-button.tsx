@@ -232,7 +232,7 @@ export function AddToCartButton({
         {showLimit && (
           <motion.span
             animate={{ opacity: 1, y: 0 }}
-            className="pointer-events-none absolute right-0 bottom-full mb-2 whitespace-nowrap rounded-md bg-zinc-900 px-2 py-1 font-medium text-[11px] text-white dark:bg-zinc-100 dark:text-zinc-900"
+            className="pointer-events-none absolute right-0 bottom-full mb-2 whitespace-nowrap rounded-md bg-foreground px-2 py-1 font-medium text-[11px] text-inverse dark:bg-muted dark:text-foreground"
             exit={{ opacity: 0, y: 2 }}
             initial={{ opacity: 0, y: 4 }}
             role="status"
@@ -248,8 +248,8 @@ export function AddToCartButton({
         className={cn(
           "relative h-9 overflow-hidden rounded-full ring-1 transition-colors duration-200 motion-reduce:transition-none",
           open
-            ? "bg-zinc-900 text-white ring-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 dark:ring-zinc-100"
-            : "bg-white text-zinc-900 shadow-xs ring-zinc-200 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-100 dark:ring-zinc-800 dark:hover:bg-zinc-800/70"
+            ? "bg-foreground text-inverse ring-ring dark:bg-muted dark:text-foreground dark:ring-border"
+            : "bg-card text-foreground shadow-xs ring-border hover:bg-muted dark:bg-foreground dark:text-inverse dark:ring-border dark:hover:bg-foreground/70"
         )}
         initial={false}
         transition={{ ...fade, duration: reduceMotion ? 0 : 0.32 }}
@@ -276,7 +276,7 @@ export function AddToCartButton({
             <motion.button
               animate={{ opacity: 1, x: 0 }}
               aria-label={value === 1 ? `Remove ${name}` : `One less ${name}`}
-              className="absolute inset-y-0 left-0 flex w-9 items-center justify-center rounded-full outline-none transition-colors duration-150 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-inset active:bg-white/20 dark:active:bg-black/10 dark:focus-visible:ring-black/30 dark:hover:bg-black/5"
+              className="absolute inset-y-0 left-0 flex w-9 items-center justify-center rounded-full outline-none transition-colors duration-150 hover:bg-card/10 focus-visible:ring-2 focus-visible:ring-inverse/70 focus-visible:ring-inset active:bg-card/20"
               initial={{ opacity: 0, x: 16 }}
               onClick={keyStep(-1)}
               onLostPointerCapture={stopHold}
@@ -320,10 +320,10 @@ export function AddToCartButton({
               aria-disabled={atMax}
               aria-label={`One more ${name}`}
               className={cn(
-                "absolute inset-y-0 right-0 flex w-9 items-center justify-center rounded-full outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-inset dark:focus-visible:ring-black/30",
+                "absolute inset-y-0 right-0 flex w-9 items-center justify-center rounded-full outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-inverse/70 focus-visible:ring-inset",
                 atMax
-                  ? "text-white/40 dark:text-zinc-900/35"
-                  : "hover:bg-white/10 active:bg-white/20 dark:active:bg-black/10 dark:hover:bg-black/5"
+                  ? "text-inverse/70"
+                  : "hover:bg-card/10 active:bg-card/20"
               )}
               onClick={keyStep(1)}
               onLostPointerCapture={stopHold}
@@ -339,7 +339,7 @@ export function AddToCartButton({
         ) : (
           <button
             aria-label={`${label} ${name} to cart`}
-            className="absolute inset-0 flex items-center justify-end rounded-full outline-none focus-visible:ring-2 focus-visible:ring-zinc-900/20 focus-visible:ring-inset dark:focus-visible:ring-white/25"
+            className="absolute inset-0 flex items-center justify-end rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring/20 focus-visible:ring-inset"
             onClick={add}
             ref={addRef}
             type="button"
@@ -469,7 +469,7 @@ const DEFAULT_ITEMS: CartItem[] = [
     detail: "1 L · Barista",
     price: 3.2,
     icon: Milk,
-    tint: "bg-sky-50 text-sky-600 dark:bg-sky-500/10 dark:text-sky-300",
+    tint: "bg-muted text-foreground dark:bg-muted dark:text-muted-foreground",
     max: 6,
   },
   {
@@ -478,7 +478,7 @@ const DEFAULT_ITEMS: CartItem[] = [
     detail: "Baked this morning",
     price: 2.6,
     icon: Croissant,
-    tint: "bg-orange-50 text-orange-600 dark:bg-orange-500/10 dark:text-orange-300",
+    tint: "bg-warning-surface text-warning dark:bg-warning/10 dark:text-warning",
     max: 8,
   },
   {
@@ -487,7 +487,7 @@ const DEFAULT_ITEMS: CartItem[] = [
     detail: "500 g punnet",
     price: 5.8,
     icon: Cherry,
-    tint: "bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-300",
+    tint: "bg-destructive/10 text-destructive dark:bg-destructive/10 dark:text-destructive",
     max: 3,
   },
 ];
@@ -541,11 +541,11 @@ export default function CartButton({
   return (
     <div
       className={cn(
-        "w-full max-w-sm rounded-2xl bg-white ring-1 ring-zinc-200 dark:bg-zinc-950 dark:ring-zinc-800",
+        "w-full max-w-sm rounded-2xl bg-card ring-1 ring-border dark:bg-background dark:ring-border",
         className
       )}
     >
-      <ul className="divide-y divide-zinc-100 px-4 dark:divide-zinc-900">
+      <ul className="divide-y divide-border px-4 dark:divide-border">
         {items.map((item) => {
           const Icon = item.icon;
           return (
@@ -567,11 +567,11 @@ export default function CartButton({
                 </span>
               )}
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-medium text-sm text-zinc-900 dark:text-zinc-100">
+                <span className="block truncate font-medium text-sm text-foreground dark:text-inverse">
                   {item.name}
                 </span>
-                <span className="block truncate text-xs text-zinc-500 dark:text-zinc-400">
-                  <span className="text-zinc-700 tabular-nums dark:text-zinc-300">
+                <span className="block truncate text-xs text-muted-foreground dark:text-muted-foreground">
+                  <span className="text-foreground tabular-nums dark:text-muted-foreground">
                     <span className="sr-only">{money(item.price, currency, digits)}</span>
                     <RollingNumber value={money(item.price, currency, digits)} />
                   </span>
@@ -590,10 +590,10 @@ export default function CartButton({
         })}
       </ul>
 
-      <div className="flex items-center justify-between gap-3 border-zinc-100 border-t px-4 py-3.5 dark:border-zinc-900">
+      <div className="flex items-center justify-between gap-3 border-border border-t px-4 py-4 dark:border-foreground">
         <div className="min-w-0">
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">{summary}</p>
-          <p className="font-semibold text-base text-zinc-900 dark:text-zinc-100">
+          <p className="text-xs text-muted-foreground dark:text-muted-foreground">{summary}</p>
+          <p className="font-semibold text-base text-foreground dark:text-inverse">
             <span className="sr-only">{amount}</span>
             <RollingNumber value={amount} />
           </p>
@@ -603,8 +603,8 @@ export default function CartButton({
             className={cn(
               "h-9 rounded-full px-4 font-medium text-sm transition-colors duration-150",
               count === 0
-                ? "cursor-not-allowed bg-zinc-100 text-zinc-400 dark:bg-zinc-900 dark:text-zinc-600"
-                : "bg-zinc-900 text-white hover:bg-zinc-800 active:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:active:bg-zinc-300 dark:hover:bg-zinc-200"
+                ? "cursor-not-allowed bg-muted text-muted-foreground dark:bg-foreground dark:text-muted-foreground"
+                : "bg-foreground text-inverse hover:bg-foreground active:bg-foreground dark:bg-muted dark:text-foreground dark:active:bg-muted dark:hover:bg-muted"
             )}
             disabled={count === 0}
             onClick={() => onCheckout?.(quantities)}

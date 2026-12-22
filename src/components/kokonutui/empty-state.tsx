@@ -39,7 +39,7 @@ export interface EmptyStateProps {
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const MORPH = { type: "spring", stiffness: 380, damping: 34 } as const;
-const TILE = "linear-gradient(135deg, #8b5cf6, #ec4899)";
+const TILE = "linear-gradient(135deg, var(--muted), var(--accent))";
 const IMPORT_MS = 1600;
 
 export default function EmptyState({
@@ -96,15 +96,15 @@ export default function EmptyState({
       <LayoutGroup id={uid}>
         <div
           className={cn(
-            "flex min-h-[380px] w-full max-w-md flex-col overflow-hidden rounded-[24px] border border-zinc-200 bg-white text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100",
+            "flex min-h-[380px] w-full max-w-md flex-col overflow-hidden rounded-[24px] border border-border bg-card text-foreground dark:border-border dark:bg-background dark:text-inverse",
             className
           )}
         >
-          <div className="flex h-14 items-center justify-between border-zinc-200 border-b px-4 dark:border-zinc-800">
-            <span className="flex items-center gap-1.5 font-medium text-[14px]">
+          <div className="flex h-14 items-center justify-between border-border border-b px-4 dark:border-border">
+            <span className="flex items-center gap-2 font-medium text-[14px]">
               {onAction ? heading : "Projects"}
               {onAction ? null : (
-                <span className="text-zinc-400 tabular-nums dark:text-zinc-500">
+                <span className="text-muted-foreground tabular-nums dark:text-muted-foreground">
                   <Roll value={projects.length} />
                 </span>
               )}
@@ -113,7 +113,7 @@ export default function EmptyState({
               {!empty && (
                 <motion.button
                   animate={{ opacity: 1, filter: "blur(0px)" }}
-                  className="flex h-8 items-center gap-1.5 rounded-full bg-zinc-900 px-3 font-medium text-[12.5px] text-white outline-hidden transition-colors duration-150 hover:bg-zinc-800 focus-visible:ring-2 focus-visible:ring-zinc-400/50 active:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:active:bg-zinc-300 dark:hover:bg-zinc-200"
+                  className="flex h-8 items-center gap-2 rounded-full bg-foreground px-3 font-medium text-[12.5px] text-inverse outline-hidden transition-colors duration-150 hover:bg-foreground focus-visible:ring-2 focus-visible:ring-ring/50 active:bg-foreground dark:bg-card dark:text-foreground dark:active:bg-muted dark:hover:bg-muted"
                   exit={{
                     opacity: 0,
                     filter: "blur(2px)",
@@ -147,7 +147,7 @@ export default function EmptyState({
                     {title}
                   </motion.p>
                   <motion.p
-                    className="mx-auto mt-1 max-w-[260px] text-[13.5px] text-zinc-500 leading-snug dark:text-zinc-400"
+                    className="mx-auto mt-1 max-w-[260px] text-[13.5px] text-muted-foreground leading-snug dark:text-muted-foreground"
                     variants={REVEAL}
                   >
                     {description}
@@ -158,10 +158,10 @@ export default function EmptyState({
                   >
                     <button
                       className={cn(
-                        "flex h-9 items-center gap-1.5 rounded-full px-4 font-medium text-[13px] text-white outline-hidden transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-zinc-400/50",
+                        "flex h-9 items-center gap-2 rounded-full px-4 font-medium text-[13px] text-inverse outline-hidden transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring/50",
                         onAction
-                          ? "bg-[#163300] hover:bg-[#1e4400] active:bg-[#122800]"
-                          : "bg-zinc-900 hover:bg-zinc-800 active:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 dark:active:bg-zinc-300"
+                          ? "bg-foreground hover:bg-foreground/90 active:bg-foreground"
+                          : "bg-foreground hover:bg-foreground active:bg-foreground dark:bg-card dark:text-foreground dark:hover:bg-muted dark:active:bg-muted"
                       )}
                       onBlur={() => setPrimed(false)}
                       onClick={() => (onAction ? onAction() : add("new"))}
@@ -179,7 +179,7 @@ export default function EmptyState({
                     </button>
                     {onAction ? null : (
                       <button
-                        className="flex h-9 items-center gap-1.5 rounded-full bg-zinc-100 px-4 font-medium text-[13px] outline-hidden transition-colors duration-150 hover:bg-zinc-200 focus-visible:ring-2 focus-visible:ring-zinc-400/50 active:bg-zinc-300 dark:bg-zinc-900 dark:active:bg-zinc-700 dark:hover:bg-zinc-800"
+                        className="flex h-9 items-center gap-2 rounded-full bg-muted px-4 font-medium text-[13px] outline-hidden transition-colors duration-150 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50 active:bg-muted dark:bg-foreground dark:active:bg-foreground dark:hover:bg-foreground"
                         onClick={() => add("github")}
                         type="button"
                       >
@@ -245,7 +245,7 @@ function Drawing({ morphId, primed }: { morphId: string; primed: boolean }) {
             x: side * 22 * spread,
             y: 6,
           }}
-          className="absolute inset-x-4 top-2 h-[76px] rounded-2xl border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900"
+          className="absolute inset-x-4 top-2 h-[76px] rounded-2xl border border-border bg-muted dark:border-border dark:bg-foreground"
           initial={{ rotate: 0, x: 0, y: 0 }}
           key={side}
           transition={MORPH}
@@ -253,20 +253,20 @@ function Drawing({ morphId, primed }: { morphId: string; primed: boolean }) {
       ))}
       <motion.div
         animate={{ y: primed ? -5 : 0 }}
-        className="absolute inset-x-4 top-0 flex h-[80px] flex-col justify-between border border-zinc-300 border-dashed bg-white p-3 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)] dark:border-zinc-700 dark:bg-zinc-950"
+        className="absolute inset-x-4 top-0 flex h-[80px] flex-col justify-between border border-border border-dashed bg-card p-3 shadow-sm dark:border-border dark:bg-background"
         layoutId={morphId}
         style={{ borderRadius: 16 }}
         transition={MORPH}
       >
         <span
-          className="flex size-7 items-center justify-center rounded-lg text-white"
+          className="flex size-7 items-center justify-center rounded-lg text-foreground"
           style={{ background: TILE }}
         >
           <Plus aria-hidden="true" className="size-4" />
         </span>
-        <span className="flex flex-col gap-1.5">
-          <span className="h-1.5 w-14 rounded-full bg-zinc-200 dark:bg-zinc-800" />
-          <span className="h-1.5 w-9 rounded-full bg-zinc-100 dark:bg-zinc-900" />
+        <span className="flex flex-col gap-2">
+          <span className="h-1.5 w-14 rounded-full bg-muted dark:bg-foreground" />
+          <span className="h-1.5 w-9 rounded-full bg-muted dark:bg-foreground" />
         </span>
       </motion.div>
     </div>
@@ -307,7 +307,7 @@ function Row({
   return (
     <motion.li
       animate={{ opacity: 1, scale: 1 }}
-      className="group relative flex h-14 items-center gap-3 overflow-hidden px-2 hover:bg-zinc-50 active:bg-zinc-100 dark:hover:bg-zinc-900/60"
+      className="group relative flex h-14 items-center gap-3 overflow-hidden px-2 hover:bg-muted active:bg-muted dark:hover:bg-foreground/60"
       exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.15 } }}
       initial={layoutId ? false : { opacity: 0, scale: 0.97 }}
       layout
@@ -324,7 +324,7 @@ function Row({
         transition={{ staggerChildren: 0.04, delayChildren: 0.08 }}
       >
         <motion.span
-          className="flex size-9 shrink-0 items-center justify-center rounded-xl text-white"
+          className="flex size-9 shrink-0 items-center justify-center rounded-xl text-foreground"
           style={{ background: TILE }}
           variants={REVEAL}
         >
@@ -340,7 +340,7 @@ function Row({
           {editing ? (
             <input
               aria-label="Project name"
-              className="w-full rounded-md bg-transparent font-medium text-[16px] outline-hidden ring-1 ring-zinc-300 ring-offset-2 ring-offset-white sm:text-[14px] dark:ring-zinc-700 dark:ring-offset-zinc-950"
+              className="w-full rounded-md bg-transparent font-medium text-[16px] outline-hidden ring-1 ring-border ring-offset-2 ring-offset-background sm:text-[14px] dark:ring-border dark:ring-offset-background"
               defaultValue={project.name}
               onBlur={(event) => onRename(event.currentTarget.value)}
               onKeyDown={(event) => {
@@ -355,7 +355,7 @@ function Row({
               {project.name}
             </span>
           )}
-          <span className="relative block h-[18px] text-[12px] text-zinc-500 dark:text-zinc-400">
+          <span className="relative block h-[18px] text-[12px] text-muted-foreground dark:text-muted-foreground">
             <AnimatePresence initial={false} mode="popLayout">
               <motion.span
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -373,7 +373,7 @@ function Row({
       </motion.span>
       <button
         aria-label={`Delete ${project.name}`}
-        className="flex size-8 shrink-0 items-center justify-center rounded-full text-zinc-400 outline-hidden transition-[opacity,color] duration-150 hover:text-rose-500 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-zinc-400/50 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
+        className="flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-hidden transition-[opacity,color] duration-150 hover:text-destructive focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/50 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
         disabled={importing}
         onClick={onDelete}
         type="button"
