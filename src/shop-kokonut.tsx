@@ -20,7 +20,7 @@ import EmptyState from "@/components/kokonutui/empty-state";
 import TypewriterTitle from "@/components/kokonutui/type-writer";
 import { addBagLine, readBag, removeBagLine } from "../js/bag-store.js?v=lab4";
 import { Tour, useTour, type TourStep } from "@/components/ui/product-tour";
-import { shelfSearch } from "../js/marketplace.js?v=tour1";
+import { shelfSearch } from "../js/marketplace.js?v=fx2";
 import { HOLD_MS } from "../js/trade.js?v=lab4";
 import "./kokonut.css?v=tour1";
 

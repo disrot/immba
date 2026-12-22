@@ -1,12 +1,18 @@
 import { currentProfile, isSellerAuthed, logoutAdmin } from "./auth.js?v=lab4";
 import { addBagLine, readBag, removeBagLine, setBagQty } from "./bag-store.js?v=lab4";
-import { paintBagBadge, shelfItem } from "./marketplace.js?v=tour1";
+import { paintBagBadge, shelfItem } from "./marketplace.js?v=fx2";
 import { marketMode, setMarketMode } from "./trade.js?v=lab4";
+import { formatMoney, watchRates } from "./currency.js?v=fx1";
+import { mountCurrencyPicker, paintCurrencyPicker } from "./currency-picker.js?v=fx3";
 
 const zh = () => document.body?.dataset.lang === "zh";
 const t = (en, tw) => (zh() ? tw : en);
 
-const money = (value) => `NT$${Number(value || 0).toLocaleString(zh() ? "zh-TW" : "en-US")}`;
+const money = (value) => formatMoney(value);
+
+const paintFx = () => {
+  paintCurrencyPicker();
+};
 
 export const shopToast = (message, extra = {}) => {
   if (!message) return;
@@ -180,6 +186,7 @@ export const initShopChrome = () => {
       <div class="shop-search-host" data-shop-search-host></div>
       <div class="shop-bar-actions">
         <div data-shop-mode></div>
+        <div class="shop-fx" data-fx-slot></div>
         <a class="shop-sell" data-shop-sell href="list.html" hidden>${t("Sell a book", "賣書")}</a>
         <button type="button" class="shop-icon shop-icon-bag" data-shop-bag aria-label="${t("Bag", "袋子")}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.5h11l-.8 10.2a1.5 1.5 0 0 1-1.5 1.3H8.8a1.5 1.5 0 0 1-1.5-1.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5V7.2A3 3 0 0 1 12 4.2 3 3 0 0 1 15 7.2v1.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -202,6 +209,9 @@ export const initShopChrome = () => {
   const header = document.querySelector(".site-header");
   if (header) header.after(bar);
   else document.body.prepend(bar);
+  mountCurrencyPicker(bar.querySelector("[data-fx-slot]"));
+  watchRates();
+  paintFx();
   const slot = bar.querySelector("[data-shop-account-menu]");
   let profileHost = document.querySelector("[data-market-profile]");
   if (!profileHost && slot) {
@@ -283,6 +293,14 @@ export const initShopChrome = () => {
     void paintBagBadge();
   });
   window.addEventListener("immba:bag-open", openBag);
-  window.addEventListener("immba:lang", paintBar);
+  window.addEventListener("immba:lang", () => {
+    paintBar();
+    paintFx();
+    paintDrawer();
+  });
   window.addEventListener("immba:mode", paintBar);
+  window.addEventListener("immba:currency", () => {
+    paintFx();
+    paintDrawer();
+  });
 };

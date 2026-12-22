@@ -1,8 +1,9 @@
 import { getAuthSession, rpc } from "./supabase.js?v=secure1";
-import { PACKETS } from "./marketplace.js?v=tour1";
+import { PACKETS } from "./marketplace.js?v=fx2";
 import { rotatedPackets } from "./shelf-rotation.js?v=pass2";
 import { HOLD_MS, availableQty, clearHold, defaultOnHand, holdListing, isGeneratedListing, placeOrders, quoteLines, releaseExpired, syncC2c } from "./trade.js?v=lab4";
 import { pushTradeNotice } from "./trade-notices.js?v=lab1";
+import { convertAmount, currencyCode, displayMeta, formatMoney } from "./currency.js?v=fx1";
 
 const list = document.querySelector("[data-cart]");
 const status = document.querySelector("[data-cart-status]");
@@ -174,18 +175,18 @@ const quoteFor = (items) =>
   );
 
 const totalRows = (quote) => [
-  { id: "goods", label: zh() ? "小計" : "Subtotal", amount: quote.goods },
-  { id: "fee", label: zh() ? "服務費" : "Service fee", amount: quote.buyerFee },
-  { id: "delivery", label: zh() ? "外送" : "Delivery", amount: quote.deliveryFee },
-  { id: "total", label: zh() ? "合計" : "Total", amount: quote.total, strong: true },
+  { id: "goods", label: zh() ? "小計" : "Subtotal", amount: convertAmount(quote.goods) },
+  { id: "fee", label: zh() ? "服務費" : "Service fee", amount: convertAmount(quote.buyerFee) },
+  { id: "delivery", label: zh() ? "外送" : "Delivery", amount: convertAmount(quote.deliveryFee) },
+  { id: "total", label: zh() ? "合計" : "Total", amount: convertAmount(quote.total), strong: true },
 ];
 
 const cartProps = (items) => {
   const lines = items.map((item) => {
     const handoff = item.delivery
       ? zh()
-        ? "外送 NT$60"
-        : "Delivery NT$60"
+        ? `外送 ${formatMoney(60)}`
+        : `Delivery ${formatMoney(60)}`
       : zh()
         ? "校園面交"
         : "Campus hand-off";
@@ -194,7 +195,7 @@ const cartProps = (items) => {
       id: item.listing_id,
       name: item.title,
       detail: handoff,
-      price: Number(item.unit_amount) || 0,
+      price: convertAmount(Number(item.unit_amount) || 0),
       image: item.image || productFor(item.listing_id)?.image || "",
       max: cap,
       quantity: Math.min(cap, Number(item.quantity) || 1),
@@ -202,8 +203,8 @@ const cartProps = (items) => {
   });
   return {
     lines,
-    currency: "NT$",
-    digits: 0,
+    currency: displayMeta().symbol,
+    digits: displayMeta().digits,
     quantities: Object.fromEntries(lines.map((line) => [line.id, line.quantity])),
     checkoutLabel: zh() ? "下單" : "Place order",
     emptyLabel: zh() ? "袋子是空的" : "Your bag is empty",
@@ -220,15 +221,15 @@ const cartProps = (items) => {
 const paintExtras = (items) => {
   const extra = list.querySelector("[data-bag-extra]");
   if (!extra) return;
-  const key = `${zh() ? "zh" : "en"}|${items.map((item) => `${item.listing_id}:${item.deliveryOffered ? 1 : 0}`).join("|")}`;
+  const key = `${zh() ? "zh" : "en"}|${currencyCode()}|${items.map((item) => `${item.listing_id}:${item.deliveryOffered ? 1 : 0}`).join("|")}`;
   if (extra.dataset.key !== key) {
     extra.dataset.key = key;
     extra.innerHTML = items
       .map((item) => {
         const label = item.deliveryOffered
           ? zh()
-            ? "外送 NT$60"
-            : "Delivery NT$60"
+            ? `外送 ${formatMoney(60)}`
+            : `Delivery ${formatMoney(60)}`
           : zh()
             ? "僅校園面交"
             : "Campus hand-off only";
@@ -245,6 +246,14 @@ const paintExtras = (items) => {
 
 let placing = false;
 let bagSlide = null;
+
+const paintNote = () => {
+  const note = document.querySelector("[data-bag-note]");
+  if (!note) return;
+  note.textContent = zh()
+    ? `你有 10 分鐘完成付款。逾時後，教材會回到市集。每本加收服務費 ${formatMoney(4)}。若賣方提供外送，在該項保留勾選即加 ${formatMoney(60)}。否則為校園面交。付款以新台幣計算。`
+    : `You have 10 minutes to finish payment. After that, the item returns to the marketplace. Each copy adds a ${formatMoney(4)} service fee. If the seller offers delivery, leave it checked under the item to add ${formatMoney(60)}. Otherwise the hand-off is on campus. Payment is in NTD.`;
+};
 
 const slideCopy = () => ({
   label: zh() ? "滑動即可下單" : "Slide to place order",
@@ -430,7 +439,9 @@ const receiveOrder = () =>
       status,
       progress: status === "completed" ? steps.length : index,
       steps,
-      summary: zh ? `合計 NT$${quote.total}，含服務費與外送` : `NT$${quote.total} total, with the service fee and delivery`,
+      summary: zh
+        ? `合計 ${formatMoney(quote.total)}，含服務費與外送。付款 NT$${quote.total}。`
+        : `${formatMoney(quote.total)} total, with the service fee and delivery. Pay NT$${quote.total}.`,
       note: zh ? "點亮的步驟可以往下" : "The lit step moves you on",
       labels: {
         processing: zh ? "進行中" : "In progress",
@@ -570,9 +581,18 @@ if (slideHost) {
 }
 
 window.addEventListener("immba:lang", () => {
+  paintNote();
   if (shown.length) paintItems(shown);
   else refreshSlide();
 });
+
+window.addEventListener("immba:currency", () => {
+  paintNote();
+  if (shown.length) paintItems(shown);
+  else refreshSlide();
+});
+
+paintNote();
 
 window.addEventListener("immba:bag", () => {
   paint().catch(() => {});

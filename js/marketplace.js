@@ -2,6 +2,7 @@ import { currentProfile, isSellerAuthed } from "./auth.js?v=lab4";
 import { getAuthSession, rpc } from "./supabase.js?v=secure1";
 import { listCloudListings } from "./listings-store.js?v=bump1";
 import { BUYER_ITEM_FEE, DELIVERY_FEE, availableQty, defaultOnHand, marketMode, releaseExpired, setMarketMode, syncC2c } from "./trade.js?v=lab4";
+import { formatMoney } from "./currency.js?v=fx1";
 import { rotatedPackets } from "./shelf-rotation.js?v=pass2";
 import { odo } from "./odometer.js?v=odo3";
 import { addBagLine, readBag } from "./bag-store.js?v=lab4";
@@ -447,8 +448,7 @@ const esc = (value) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-const money = (n) =>
-  currentLang() === "zh" ? `NT$${n.toLocaleString("zh-TW")}` : `NT$${n.toLocaleString("en-US")}`;
+const money = (n) => formatMoney(n);
 
 let extraCache = [];
 
@@ -522,7 +522,7 @@ const sellerPackets = () => {
         blurb,
         details: [book.course, book.professor, book.condition].filter(Boolean),
         pickup: book.delivery
-          ? "Campus pickup, or delivery for NT$60 if you leave it checked in the bag."
+          ? `Campus pickup, or delivery for ${formatMoney(DELIVERY_FEE)} if you leave it checked in the bag.`
           : "Campus hand-off after the seller confirms payment.",
       };
       return {
@@ -556,7 +556,7 @@ const sellerPackets = () => {
         en: copy,
         zh: {
           ...copy,
-          pickup: book.delivery ? "可校園面交。若在袋子裡保留外送，另付 NT$60。" : "賣方確認付款後，於校園面交。",
+          pickup: book.delivery ? `可校園面交。若在袋子裡保留外送，另付 ${formatMoney(DELIVERY_FEE)}。` : "賣方確認付款後，於校園面交。",
         },
       };
     });
@@ -1097,6 +1097,7 @@ export const initMarketplace = () => {
     else render();
   });
   window.addEventListener("immba:lang", render);
+  window.addEventListener("immba:currency", render);
   window.addEventListener("immba:trade", render);
   window.addEventListener("immba:mode", render);
   window.addEventListener("immba:listings", () => {
@@ -1234,7 +1235,7 @@ export const initListing = () => {
         ${
           soldOut
             ? ""
-            : `<p class="pdp-fee">${lang === "zh" ? `結帳每本服務費 NT$${BUYER_ITEM_FEE}${item.delivery ? `，外送 NT$${DELIVERY_FEE}` : ""}` : `NT$${BUYER_ITEM_FEE} service fee per book at checkout${item.delivery ? `. Delivery is NT$${DELIVERY_FEE}` : ""}`}</p>`
+            : `<p class="pdp-fee">${lang === "zh" ? `結帳每本服務費 ${formatMoney(BUYER_ITEM_FEE)}${item.delivery ? `，外送 ${formatMoney(DELIVERY_FEE)}` : ""}` : `${formatMoney(BUYER_ITEM_FEE)} service fee per book at checkout${item.delivery ? `. Delivery is ${formatMoney(DELIVERY_FEE)}` : ""}`}</p>`
         }
         <div class="pdp-seller">
           <span class="pdp-avatar" aria-hidden="true">${item.sellerPhoto ? `<img src="${esc(item.sellerPhoto)}" alt="" width="42" height="42">` : esc(initial)}</span>
@@ -1269,7 +1270,7 @@ export const initListing = () => {
           </details>
           <details>
             <summary>${lang === "zh" ? "費用與取消" : "Fees and cancellation"}</summary>
-            <p>${lang === "zh" ? `下單後保留 10 分鐘。每本服務費 NT$${BUYER_ITEM_FEE}。逾時未付款，書會回到市集。` : `A 10-minute hold starts after you place the order. Each book adds NT$${BUYER_ITEM_FEE}. If the timer ends, the book returns to the marketplace.`}</p>
+            <p>${lang === "zh" ? `下單後保留 10 分鐘。每本服務費 ${formatMoney(BUYER_ITEM_FEE)}。逾時未付款，書會回到市集。` : `A 10-minute hold starts after you place the order. Each book adds ${formatMoney(BUYER_ITEM_FEE)}. If the timer ends, the book returns to the marketplace.`}</p>
           </details>
         </div>
         <p class="pdp-sku">${skuLabel} ${esc(item.sku)}</p>`;
@@ -1284,7 +1285,7 @@ export const initListing = () => {
             ? `<dl class="pdp-facts">${facts.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>`
             : ""
         }
-        <p class="pdp-pickup">${esc(copy.pickup)}</p>`;
+        <p class="pdp-pickup">${esc(String(copy.pickup || "").replaceAll("NT$60", formatMoney(DELIVERY_FEE)))}</p>`;
     }
 
     if (dock) {
@@ -1422,6 +1423,7 @@ export const initListing = () => {
   });
 
   window.addEventListener("immba:lang", render);
+  window.addEventListener("immba:currency", render);
   void paintBagBadge();
   const missing = () => {
     if (dock) dock.hidden = true;

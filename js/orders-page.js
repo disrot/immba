@@ -1,5 +1,8 @@
 import { getAuthSession } from "./supabase.js?v=secure1";
-import { buyerOrders, money, syncC2c, when } from "./trade.js?v=lab4";
+import { buyerOrders, syncC2c, when } from "./trade.js?v=lab4";
+import { formatMoney } from "./currency.js?v=fx1";
+
+const money = (value) => formatMoney(value);
 import { statusRail } from "./order-status.js?v=lab4";
 import { odo } from "./odometer.js?v=odo3";
 
@@ -94,6 +97,10 @@ window.setInterval(() => {
   paintPay();
 }, 1000);
 window.addEventListener("immba:lang", () => {
+  paint();
+  paintPay();
+});
+window.addEventListener("immba:currency", () => {
   paint();
   paintPay();
 });
